@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GharSetu rental app</title>
+<meta name="claude:search" content="A mobile rental marketplace app for verified rooms, PGs and family flats in small Indian cities, in the style of NoBroker or 99acres. People browse listings with swipeable photo galleries, filter by budget and type, shortlist, request verified visits, post a property with photos, pick owner or tenant plans and pay through a demo checkout. It also offers relocation services and a student tutor network, in a clean teal and marigold design.">
+<meta name="theme-color" content="#0d7a7f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1a1c);--soft:light-dark(#f2f7f6,#152326);--card:light-dark(#ffffff,#1a2a2d);
+--ink:light-dark(#12282c,#e7f0ef);--muted:light-dark(#5a6e71,#9db2b4);--line:light-dark(#dfe9e8,#2a3d40);
+--brand:light-dark(#0d7a7f,#3cc0c3);--brandbg:light-dark(#0d7a7f,#11686b);--brand2:light-dark(#095b5f,#1f8f92);--tint:light-dark(#e3f3f2,#123a3c);
+--gold:#f4a51c;--goldtint:light-dark(#fff4dc,#3a2e12);--heart:#e8506a;--blue:light-dark(#2563c9,#6c9cf0);--bluetint:light-dark(#e6eefc,#1b2a45);
+--ok:light-dark(#0b7a55,#3cc893);--oktint:light-dark(#e2f5ee,#123528);--shadow:0 6px 22px light-dark(#0d3b3f1f,#00000066);
+--nav:64px;--adh:54px;--safe:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+#app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(var(--nav) + var(--adh) + var(--safe) + 12px)}
+body.full #app{padding-bottom:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{margin:0;line-height:1.15}
+h2{font-size:20px;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+/* header */
+#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:var(--brandbg);color:#fff}
+#top .ttl{flex:1;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .brand{display:flex;align-items:center;gap:8px}
+#top .logo{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;color:var(--brand)}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit;display:grid;place-items:center}
+#top .ib:active{background:#ffffff26}
+.citychip{display:flex;align-items:center;gap:4px;border:1.5px solid #ffffff66;background:#ffffff1a;color:#fff;border-radius:999px;padding:6px 10px 6px 12px;font-weight:700;font-size:14px;min-height:40px}
+body.full #top,body.full #nav,body.full #ad{display:none}
+/* hero */
+.hero{background:var(--brandbg);color:#fff;padding:6px 16px 22px;border-radius:0 0 26px 26px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:4px 0 14px}
+.hero h1 span{color:#ffd88a}
+.sbar{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border-radius:16px;padding:4px 6px 4px 14px;box-shadow:var(--shadow)}
+.sbar input{flex:1;border:0;background:transparent;height:48px;font-size:16px;outline:none}
+.sbar .go{background:var(--gold);color:#3b2600;border:0;border-radius:12px;height:44px;padding:0 14px;font-weight:800}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.types button{border:0;border-radius:16px;background:#ffffff1f;color:#fff;padding:10px 4px;display:grid;justify-items:center;gap:4px;font-weight:700;font-size:14px;min-height:64px}
+.types button:active{background:#ffffff40}
+.deal{margin-top:14px;display:flex;align-items:center;gap:12px;background:var(--goldtint);color:var(--ink);border:0;border-radius:16px;padding:12px 14px;width:100%;text-align:start}
+.deal b{font-size:18px}
+.deal .pill{margin-inline-start:auto}
+/* sections */
+.sec{padding:18px 16px 4px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.link{border:0;background:none;color:var(--brand);font-weight:700;padding:8px 0;min-height:40px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick button{border:0;background:none;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 0;text-align:center}
+.quick .q{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--tint);color:var(--brand)}
+.quick .q.g{background:var(--goldtint);color:#b26a00}
+.quick .q.b{background:var(--bluetint);color:var(--blue)}
+.quick .q.k{background:var(--oktint);color:var(--ok)}
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll>*{scroll-snap-align:start;flex:0 0 78%}
+.why{display:grid;gap:10px}
+.why div{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px}
+.why .wi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--brand);flex:none}
+/* cards */
+.list{display:grid;gap:14px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.gal{position:relative}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--soft)}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;display:block}
+.lcard .gtrack img{aspect-ratio:16/10}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:9px;background:#ffffffa0;transition:width .2s}
+.dots i.on{width:16px;background:#fff}
+.heart{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe6;color:#40575a;display:grid;place-items:center;box-shadow:0 2px 8px #0003}
+.heart.on{color:var(--heart)}
+.heart.on svg{fill:var(--heart)}
+.badges{position:absolute;top:10px;left:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:70%}
+.bd{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px 3px 6px;font-size:12px;font-weight:700;background:#ffffffeb;color:#0b5a5e}
+.bd svg.i{width:15px;height:15px}
+.bd.geo{color:#1f4fa8}
+.bd.pend{color:#8a5a00}
+.navb{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#ffffffd9;color:#12282c;display:grid;place-items:center}
+.navb.p{left:8px}.navb.n{right:8px}
+.lbody{padding:12px 14px 14px;display:grid;gap:4px;cursor:pointer}
+.price{font-size:20px;font-weight:800}
+.price small{font-size:13px;font-weight:600;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--muted)}
+.pill.t{background:var(--tint);color:var(--brand)}
+.pill.g{background:var(--goldtint);color:#9a5c00}
+.pill.k{background:var(--oktint);color:var(--ok)}
+.loc{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:14px}
+.loc svg.i{width:16px;height:16px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips.row::-webkit-scrollbar{display:none}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:42px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--brandbg);border-color:var(--brandbg);color:#fff}
+/* buttons + forms */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;min-height:50px;padding:0 18px;font-weight:800;background:var(--brandbg);color:#fff;font-size:16px;text-decoration:none}
+.btn:active{filter:brightness(.92)}
+.btn.gold{background:var(--gold);color:#3b2600}
+.btn.ghost{background:var(--tint);color:var(--brand)}
+.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{background:light-dark(#fde8eb,#3c1a20);color:light-dark(#b4233c,#ff8a9c)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+form{display:grid;gap:14px}
+.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.in,select.in,textarea.in{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:50px;padding:10px 12px;font-size:16px}
+textarea.in{min-height:90px;resize:vertical}
+.in:focus{outline:none;border-color:var(--brand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.phone{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.phone span{padding:0 4px 0 12px;font-weight:700}
+.phone .in{border:0}
+.otp{letter-spacing:12px;text-align:center;font-size:24px;font-weight:800}
+.note{background:var(--goldtint);border-radius:12px;padding:10px 12px;font-size:14px}
+.note.t{background:var(--tint)}
+.note.b{background:var(--bluetint)}
+.err{color:var(--heart);font-size:13px;font-weight:600;min-height:0}
+/* nav */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:40;height:calc(var(--nav) + var(--safe));padding-bottom:var(--safe);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#nav button{border:0;background:none;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}
+#nav button.on{color:var(--brand)}
+#nav button.on svg.i{stroke-width:2.6}
+#nav .post span.pb{width:48px;height:48px;border-radius:16px;background:var(--gold);color:#3b2600;display:grid;place-items:center;margin-top:-22px;box-shadow:0 6px 16px #f4a51c66}
+#ad{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + var(--safe));width:100%;max-width:560px;height:var(--adh);z-index:35;background:var(--soft);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 6px 0 12px}
+#ad.hide{display:none}
+#ad .slot{flex:1;height:44px;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted)}
+#ad .tag{font-size:11px;font-weight:800;background:var(--gold);color:#3b2600;border-radius:5px;padding:1px 6px}
+/* drawer + sheet */
+.scrim{position:fixed;inset:0;background:#0a1a1c80;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(86vw,330px);z-index:70;background:var(--bg);transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding-bottom:20px}
+#drawer.on{transform:none}
+#drawer .dh{background:var(--brandbg);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 18px;display:grid;gap:4px}
+#drawer .dh b{font-size:20px}
+#drawer nav{display:grid;padding:8px}
+#drawer nav button{display:flex;align-items:center;gap:14px;border:0;background:none;text-align:start;padding:12px;border-radius:12px;font-weight:600;min-height:50px}
+#drawer nav button:active,#drawer nav button.on{background:var(--tint);color:var(--brand)}
+#drawer hr{border:0;border-top:1px solid var(--line);margin:6px 12px}
+#sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;z-index:80;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 18px calc(22px + var(--safe));transition:transform .25s}
+#sheet.on{transform:translate(-50%,0)}
+#sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+#sheet .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--adh) + var(--safe) + 16px);transform:translate(-50%,20px);background:#12282c;color:#fff;border-radius:14px;padding:12px 16px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;width:max-content;font-weight:600;font-size:14px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+body.full #toast{bottom:24px}
+/* detail */
+.dwrap{padding:16px;display:grid;gap:16px}
+.dprice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dprice div{background:var(--soft);border-radius:14px;padding:10px;display:grid}
+.dprice b{font-size:18px}
+.dprice div.hi{background:var(--goldtint)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.facts div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid}
+.facts span{font-size:12px;color:var(--muted)}
+.amen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.amen div{background:var(--tint);color:var(--brand);border-radius:12px;padding:10px 6px;display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:700;text-align:center}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.owner{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--brand);font-weight:800;flex:none}
+.sticky{position:sticky;bottom:calc(var(--nav) + var(--adh) + var(--safe));display:flex;gap:10px;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);z-index:20}
+.sticky .btn{flex:1}
+.sticky .ib{border:1.5px solid var(--line);width:50px;height:50px}
+.sticky .ib.on{color:var(--heart)}
+.sticky .ib.on svg{fill:var(--heart)}
+/* plans + checkout */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:11px;min-height:44px;background:transparent;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.plan{border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;background:var(--card)}
+.plan.t{border-color:var(--brand)}
+.plan.g{border-color:var(--gold)}
+.plan.b{border-color:var(--blue)}
+.plan .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.plan .amt{font-size:24px;font-weight:800}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.plan li{display:flex;gap:8px;font-size:14px}
+.plan li svg.i{width:18px;height:18px;color:var(--ok);margin-top:2px}
+.demo{display:flex;gap:8px;align-items:center;background:var(--bluetint);color:var(--blue);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}
+.payopts{display:grid;gap:8px}
+.payopts button{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px;min-height:56px;text-align:start;font-weight:700}
+.payopts button[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.appl{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:none}
+.sum{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .tot{border-top:1px dashed var(--line);padding-top:8px;font-weight:800;font-size:18px}
+.done{display:grid;justify-items:center;text-align:center;gap:12px;padding:40px 20px}
+.done .tick{width:90px;height:90px;border-radius:50%;background:var(--oktint);color:var(--ok);display:grid;place-items:center;animation:pop .45s ease-out}
+.done .tick svg.i{width:48px;height:48px;stroke-width:3}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--tint);border-top-color:var(--brand);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* misc */
+.svc{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card)}
+.svc .si{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.svc .btn{min-height:44px;padding:0 14px;margin-inline-start:auto;flex:none}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:40px 20px}
+.empty .ei{width:84px;height:84px;border-radius:50%;background:var(--tint);color:var(--brand);display:grid;place-items:center}
+.empty .ei svg.i{width:40px;height:40px}
+.rowi{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.rowi .g1{flex:1;display:grid}
+.menu-l{display:grid;gap:8px}
+.menu-l button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);min-height:54px;text-align:start;font-weight:700}
+.menu-l button span{flex:1}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumbs div{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:#000a;color:#fff;display:grid;place-items:center}
+.thumbs button svg.i{width:16px;height:16px}
+.upl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upl label{display:grid;justify-items:center;gap:6px;border:2px dashed var(--brand);border-radius:16px;padding:16px 8px;color:var(--brand);font-weight:700;font-size:14px;cursor:pointer;background:var(--tint)}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.shots{display:flex;flex-wrap:wrap;gap:6px}
+.welcome{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:var(--brandbg);color:#fff}
+.welcome .art{padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 0;display:grid;gap:14px}
+.welcome .art img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover;box-shadow:0 18px 40px #0004}
+.welcome h1{font-size:34px;font-weight:800;letter-spacing:-.6px}
+.welcome .acts{background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + var(--safe));display:grid;gap:12px}
+.gbtn{background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important}
+.gdot{width:24px;height:24px}
+.roles{display:grid;gap:10px}
+.roles button{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--card);text-align:start;min-height:74px}
+.roles button[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.roles .ri{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
+details.faq{border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card)}
+details.faq summary{font-weight:700;padding:14px 0;cursor:pointer;list-style-position:outside}
+details.faq p{padding-bottom:14px;color:var(--muted)}
+.install{display:flex;align-items:center;gap:12px;margin:14px 16px 0;padding:12px;border-radius:16px;background:var(--bluetint)}
+.install .btn{min-height:42px;padding:0 14px;flex:none}
+.badgec{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#3b2600;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.relb{position:relative}
+.toolbar{display:flex;gap:8px;align-items:center}
+.toolbar .sbar{flex:1;box-shadow:none;border:1.5px solid var(--line)}
+.fbtn{position:relative;width:52px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.tutor{display:grid;gap:8px;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card)}
+.tutor .th{display:flex;gap:12px;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat button{border:0;background:var(--soft);border-radius:14px;padding:12px 6px;display:grid;justify-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.stat b{font-size:22px;color:var(--ink)}
+.prof{display:flex;gap:14px;align-items:center}
+.prof .av{width:64px;height:64px;font-size:24px}
+.rename{display:flex;gap:6px;align-items:center;font-size:12px;opacity:.9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<!-- AD SLOT: paste your AdSense / AdMob banner code inside #adslot (keep it 320x50). It is a placeholder for now. -->
+<div id="ad" role="complementary" aria-label="Advertisement">
+  <span class="tag">Ad</span>
+  <div class="slot" id="adslot">Ad space · 320 × 50 banner</div>
+  <button class="ib" data-a="adclose" aria-label="Hide ad"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav id="nav" aria-label="Main"></nav>
+<div class="scrim" id="scrim" data-a="closeall"></div>
+<aside id="drawer" aria-label="Menu"></aside>
+<section id="sheet" role="dialog" aria-modal="true"></section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ================= storage ================= */
+const DB={
+  get(k,d){try{const v=localStorage.getItem('gs_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('gs_'+k,JSON.stringify(v));return true}catch(e){toast('Phone storage is full. Remove some photos and try again.');return false}},
+  del(k){try{localStorage.removeItem('gs_'+k)}catch(e){}}
+};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nice=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+const stamp=()=>new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+
+/* ================= icons ================= */
+const P={
+menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',back:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',chevD:'<path d="M6 9l6 6 6-6"/>',
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+heart:'<path d="M12 20s-7-4.4-9-8.8A4.8 4.8 0 0 1 12 7.6a4.8 4.8 0 0 1 9 3.6C19 15.6 12 20 12 20z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+pin:'<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+wrench:'<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2.1 2.1 0 0 1-3-3l8.4-8.4a4 4 0 0 0-1.9-1.9z"/>',
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.2" r=".9"/>',
+food:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A17 17 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+bed:'<path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/>',
+building:'<path d="M4 21V4h10v17M14 9h6v12M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+rupee:'<path d="M7 4h10M7 8h10M7 4h3a4 4 0 0 1 0 8H7l7 8"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5"/><circle cx="12" cy="17" r=".8"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8"/>',
+door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r="1"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/>',
+snow:'<path d="M12 2v20M4 7l16 10M4 17l16-10"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4 1-7 4-6 2 1 0 5-4 6zM14 12c4-1 7 1 6 4-1 2-5 0-6-4zM10 13c-3 3-6 3-7 0 0-2 4-2 7 0z"/>',
+cctv:'<path d="M3 8l13-4 2 6-13 4zM7 13l1 4h5M18 8l3 1"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+shirt:'<path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',desk:'<path d="M3 8h18M5 8v12M19 8v12M5 13h7v7"/>',
+flame:'<path d="M12 22a7 7 0 0 0 7-7c0-5-7-12-7-12S5 10 5 15a7 7 0 0 0 7 7zM12 22a3 3 0 0 0 3-3c0-2.5-3-5-3-5s-3 2.5-3 5a3 3 0 0 0 3 3z"/>',
+locate:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>'
+};
+const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+const GLOGO='<svg class="gdot" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-2.8-.4-4H24v7.6h11.8c-.5 3-2.3 5.6-5 7.3v6h8.1C43.6 37.2 45 31.4 45 24.5z"/><path fill="#34A853" d="M24 46c6.5 0 11.9-2.1 15.9-5.8l-8.1-6c-2.2 1.5-5 2.4-7.8 2.4-6 0-11.1-4-12.9-9.5H2.8v6.2C6.8 41.1 14.8 46 24 46z"/><path fill="#FBBC05" d="M11.1 27.1c-.5-1.5-.7-3-.7-4.6s.3-3.1.7-4.6v-6.2H2.8C1 15.2 0 18.7 0 22.5s1 7.3 2.8 10.8z"/><path fill="#EA4335" d="M24 9c3.4 0 6.4 1.2 8.8 3.4l6.6-6.6C35.9 2.4 30.5 0 24 0 14.8 0 6.8 4.9 2.8 12.7l8.3 6.2C12.9 13 18 9 24 9z"/></svg>';
+
+/* ================= room photo illustrations (placeholders until real photos) ================= */
+const imgCache={};
+function rng(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function roomImg(kind,seed){
+  const key=kind+seed;if(imgCache[key])return imgCache[key];
+  const r=rng(seed+kind.length*7),pk=a=>a[Math.floor(r()*a.length)];
+  const wall=pk(['#f3e3c7','#dcece6','#e7e0f1','#f5d8cc','#dfe9f6','#efeedf','#fbe7d2']);
+  const floor=pk(['#c79a6b','#b5835a','#d8c2a3','#a7a29b','#cfb08a']);
+  const acc=pk(['#0d7a7f','#e07a5f','#3d5a80','#f2a541','#7b6cb0','#c2566b']);
+  const wood=pk(['#8b5e3c','#a0703f','#6f4a2e']);
+  let s='';
+  if(kind==='bed'){
+    s=`<rect width="400" height="300" fill="${wall}"/><rect y="212" width="400" height="88" fill="${floor}"/><rect y="208" width="400" height="6" fill="#0000001a"/>
+    <rect x="262" y="48" width="104" height="94" rx="4" fill="#fff"/><rect x="268" y="54" width="92" height="82" fill="#bfe3f2"/><circle cx="335" cy="80" r="12" fill="#fff6c9"/><path d="M314 54v82M268 95h92" stroke="#fff" stroke-width="4"/>
+    <rect x="250" y="40" width="16" height="112" rx="4" fill="${acc}" opacity=".85"/><rect x="362" y="40" width="16" height="112" rx="4" fill="${acc}" opacity=".85"/>
+    <rect x="34" y="118" width="20" height="112" rx="6" fill="${wood}"/><rect x="34" y="166" width="210" height="52" rx="10" fill="#fff"/><rect x="96" y="168" width="148" height="50" rx="10" fill="${acc}"/>
+    <rect x="46" y="152" width="48" height="24" rx="9" fill="#f6f6f6"/><rect x="40" y="216" width="8" height="18" fill="${wood}"/><rect x="232" y="216" width="8" height="18" fill="${wood}"/>
+    <rect x="256" y="180" width="44" height="44" rx="3" fill="${wood}"/><path d="M266 146h24l6 22h-36z" fill="#ffd27a"/><rect x="276" y="168" width="4" height="12" fill="#555"/>
+    <rect x="84" y="52" width="74" height="54" rx="3" fill="#fff" stroke="${wood}" stroke-width="4"/><path d="M90 98l20-22 14 14 10-8 18 16z" fill="${acc}" opacity=".7"/>
+    <circle cx="200" cy="20" r="6" fill="#555"/><path d="M150 22h100" stroke="#555" stroke-width="5" stroke-linecap="round"/>`;
+  }else if(kind==='living'){
+    s=`<rect width="400" height="300" fill="${wall}"/><rect y="214" width="400" height="86" fill="${floor}"/><ellipse cx="190" cy="252" rx="140" ry="22" fill="${acc}" opacity=".35"/>
+    <rect x="66" y="130" width="230" height="56" rx="18" fill="${acc}"/><rect x="54" y="176" width="254" height="40" rx="12" fill="${acc}" opacity=".9"/><rect x="44" y="160" width="28" height="56" rx="12" fill="${acc}"/><rect x="290" y="160" width="28" height="56" rx="12" fill="${acc}"/>
+    <rect x="90" y="150" width="40" height="30" rx="8" fill="#fff" opacity=".8"/><rect x="232" y="150" width="40" height="30" rx="8" fill="#fff" opacity=".8"/>
+    <rect x="330" y="176" width="34" height="40" rx="6" fill="#c46b3c"/><circle cx="347" cy="150" r="24" fill="#3f8f5a"/><circle cx="334" cy="166" r="16" fill="#4fa46a"/><circle cx="360" cy="164" r="16" fill="#4fa46a"/>
+    <rect x="150" y="54" width="100" height="62" rx="4" fill="#24292e"/><rect x="156" y="60" width="88" height="50" fill="#3d5a80"/>
+    <circle cx="200" cy="18" r="7" fill="#555"/><path d="M140 20h120" stroke="#555" stroke-width="6" stroke-linecap="round"/>`;
+  }else if(kind==='kitchen'){
+    let tiles='';for(let x=0;x<400;x+=28)tiles+=`<path d="M${x} 110v70" stroke="#ffffff99" stroke-width="2"/>`;
+    s=`<rect width="400" height="300" fill="${wall}"/><rect y="110" width="400" height="70" fill="#e8f1f4"/>${tiles}<path d="M0 145h400" stroke="#ffffff99" stroke-width="2"/>
+    <rect x="20" y="28" width="360" height="72" rx="6" fill="${acc}"/><path d="M110 28v72M200 28v72M290 28v72" stroke="#00000022" stroke-width="3"/>
+    <rect y="180" width="400" height="16" fill="#3a3f44"/><rect y="196" width="400" height="104" fill="${wood}"/><path d="M100 196v104M200 196v104M300 196v104" stroke="#00000030" stroke-width="3"/>
+    <rect x="70" y="168" width="96" height="14" rx="4" fill="#2b2b2b"/><circle cx="96" cy="166" r="9" fill="#555"/><circle cx="140" cy="166" r="9" fill="#555"/>
+    <rect x="236" y="168" width="80" height="14" rx="4" fill="#c9d2d6"/><path d="M276 168v-26h14" stroke="#9aa5aa" stroke-width="5" fill="none"/>
+    <rect x="18" y="206" width="40" height="66" rx="14" fill="#d33a2c"/><rect x="28" y="198" width="20" height="10" rx="3" fill="#888"/>`;
+  }else if(kind==='bath'){
+    let g='';for(let x=0;x<400;x+=40)g+=`<path d="M${x} 0v220" stroke="#ffffffaa" stroke-width="2"/>`;for(let y=0;y<220;y+=40)g+=`<path d="M0 ${y}h400" stroke="#ffffffaa" stroke-width="2"/>`;
+    s=`<rect width="400" height="300" fill="#d6e9ef"/>${g}<rect y="220" width="400" height="80" fill="#b9c4c9"/>
+    <rect x="150" y="40" width="96" height="70" rx="10" fill="#eef7fa" stroke="#9fb3ba" stroke-width="4"/>
+    <path d="M150 140h96l-10 30h-76z" fill="#fff" stroke="#9fb3ba" stroke-width="3"/><rect x="192" y="168" width="12" height="56" fill="#fff"/><path d="M198 140v-12h12" stroke="#8a969b" stroke-width="5" fill="none"/>
+    <path d="M290 210h56l-6 56h-44z" fill="${acc}"/><path d="M288 210h60" stroke="${acc}" stroke-width="6"/><rect x="322" y="190" width="22" height="22" rx="4" fill="#f2a541"/>
+    <path d="M60 60v120" stroke="#8a969b" stroke-width="6"/><circle cx="60" cy="56" r="16" fill="#9fb3ba"/>`;
+  }else{
+    const floors=r()<.5?2:3,h=60*floors+20,y0=232-h;
+    let win='';for(let f=0;f<floors;f++)for(let c=0;c<3;c++)win+=`<rect x="${120+c*60}" y="${y0+18+f*60}" width="34" height="34" rx="3" fill="#bfe3f2" stroke="#fff" stroke-width="3"/>`;
+    s=`<rect width="400" height="300" fill="#bfe3f2"/><circle cx="340" cy="54" r="22" fill="#fff6c9"/><rect y="232" width="400" height="68" fill="#a7b59b"/><rect y="250" width="400" height="50" fill="#9a9a93"/>
+    <rect x="100" y="${y0}" width="200" height="${h}" fill="${wall}" stroke="#00000018" stroke-width="2"/><rect x="92" y="${y0-10}" width="216" height="14" fill="${acc}"/>${win}
+    <rect x="182" y="194" width="36" height="38" fill="${wood}"/><rect x="40" y="150" width="58" height="34" rx="3" fill="#c2302c"/><text x="69" y="172" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">TO-LET</text><rect x="66" y="184" width="6" height="48" fill="#6b4a2e"/>
+    <circle cx="340" cy="180" r="34" fill="#4f9a5f"/><rect x="335" y="206" width="10" height="28" fill="#6b4a2e"/>`;
+  }
+  const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${s}</svg>`);
+  imgCache[key]=url;return url;
+}
+
+/* ================= seed data (sample listings) ================= */
+const CITIES=['Bhagalpur','Muzaffarpur','Darbhanga'];
+const SOON=['Purnia','Gaya'];
+const AMEN={wifi:['Wi-Fi','wifi'],water:['24×7 water','drop'],power:['Power backup','bolt'],bath:['Attached bath','drop'],ac:['AC','snow'],fan:['Fan / cooler','fan'],park:['Parking','car'],meals:['Meals','food'],laundry:['Laundry','shirt'],cctv:['CCTV','cctv'],study:['Study table','desk'],kitchen:['Kitchen','flame'],geyser:['Geyser','flame'],ro:['RO water','drop'],lock:['Gated & secure','lock']};
+const PHOTOS={Room:['bed','outside','bath','kitchen'],PG:['bed','outside','bath','kitchen'],Flat:['living','bed','kitchen','bath','outside']};
+const SEED=[
+ ['Bright single room near TMBU',  'Room','Bhagalpur','Tilkamanjhi',3500,7000,'Semi','Boys','now',120,['wifi','water','fan','study','bath'],'R. Kumar',1],
+ ['Girls PG with 2 meals',         'PG','Bhagalpur','Khanjarpur',4800,4800,'Furnished','Girls','now',140,['wifi','meals','cctv','laundry','ro','power'],'S. Devi',1],
+ ['2 BHK family flat, 1st floor',  'Flat','Bhagalpur','Zero Mile',7500,15000,'Semi','Family','15',850,['water','park','power','kitchen','geyser','lock'],'A. Singh',1],
+ ['Budget room for students',      'Room','Bhagalpur','Sabour',2500,5000,'Unfurnished','Boys','now',100,['water','fan'],'M. Yadav',0],
+ ['Boys PG, AC rooms',             'PG','Bhagalpur','Adampur',6000,6000,'Furnished','Boys','now',130,['ac','wifi','meals','power','cctv','study'],'P. Jha',0],
+ ['1 RK with kitchen',             'Room','Muzaffarpur','Juran Chhapra',4200,8400,'Semi','Any','now',220,['kitchen','water','bath','fan','park'],'V. Mishra',1],
+ ['Coaching-area boys PG',         'PG','Muzaffarpur','Brahmpura',3800,3800,'Furnished','Boys','now',110,['wifi','meals','ro','study','power'],'N. Thakur',1],
+ ['3 BHK flat with parking',       'Flat','Muzaffarpur','Mithanpura',8000,16000,'Furnished','Family','now',1200,['park','power','geyser','kitchen','lock','water','ac'],'K. Prasad',0],
+ ['Girls room near college',       'Room','Muzaffarpur','Bhagwanpur',3000,6000,'Semi','Girls','15',115,['water','fan','bath','cctv'],'R. Sinha',0],
+ ['Shared PG, twin sharing',       'PG','Muzaffarpur','Kalambag Chowk',3200,3200,'Furnished','Boys','now',150,['wifi','meals','laundry','water'],'D. Choudhary',0],
+ ['Family 2 BHK near station',     'Flat','Darbhanga','Laheriasarai',6500,13000,'Unfurnished','Family','now',780,['water','park','kitchen','power'],'S. Jha',1],
+ ['Girls PG with study hall',      'PG','Darbhanga','Donar',4000,4000,'Furnished','Girls','now',120,['wifi','meals','study','cctv','ro','lock'],'U. Mishra',1],
+ ['Single room, attached bath',    'Room','Darbhanga','Benta',2800,5600,'Semi','Any','now',105,['bath','water','fan'],'H. Yadav',0],
+ ['Room + kitchen for couple',     'Room','Darbhanga','Allalpatti',3600,7200,'Semi','Family','30',240,['kitchen','bath','water','park'],'B. Kumar',0],
+ ['Furnished 1 BHK',               'Flat','Bhagalpur','Barari',5500,11000,'Furnished','Any','now',520,['wifi','ac','kitchen','geyser','power','park'],'T. Singh',1]
+];
+const DESC={Room:'Clean, well-lit room in a quiet lane. Shops, tea stall and auto stand within a short walk. Electricity billed by meter.',PG:'Safe PG with a warden on site, fixed meal times and weekly room cleaning. Rent includes electricity and Wi-Fi.',Flat:'Spacious home in a family building with good daylight and cross ventilation. Water tank on terrace and covered parking.'};
+const BASE=SEED.map((s,i)=>({id:'s'+(i+1),title:s[0],type:s[1],city:s[2],loc:s[3],rent:s[4],dep:s[5],furn:s[6],gender:s[7],avail:s[8]==='now'?'now':today(+s[8]),size:s[9],amen:s[10],owner:s[11],featured:!!s[12],verified:true,geo:true,days:(i*3)%9+1,
+  photos:PHOTOS[s[1]].map((k,j)=>({k,seed:i*13+j*5+3})),desc:DESC[s[1]],ownerPhone:'98'+String(10000000+i*7351).slice(-8)}));
+
+const TUTORS=[
+ {n:'Ananya K.',col:'B.Sc. Maths, 3rd year',sub:['Maths','Physics'],cls:'Class 8–12',fee:1500,city:'Bhagalpur',mode:'Home'},
+ {n:'Rohit S.',col:'B.A. English, 2nd year',sub:['English','Hindi'],cls:'Class 5–10',fee:1200,city:'Bhagalpur',mode:'Home'},
+ {n:'Priya M.',col:'B.Sc. Biology, final year',sub:['Biology','Chemistry'],cls:'Class 9–12',fee:1800,city:'Muzaffarpur',mode:'Home + Online'},
+ {n:'Aman R.',col:'B.Tech CSE, 2nd year',sub:['Computer','Maths'],cls:'Class 6–12',fee:1600,city:'Muzaffarpur',mode:'Online'},
+ {n:'Neha J.',col:'B.Com, 3rd year',sub:['Accounts','Economics'],cls:'Class 11–12',fee:1700,city:'Darbhanga',mode:'Home'},
+ {n:'Vikash T.',col:'B.Sc. Physics, 2nd year',sub:['Science','Maths'],cls:'Class 1–8',fee:1000,city:'Darbhanga',mode:'Home'}
+];
+
+const PLANS={
+ owner:[
+  {id:'managed',name:'Managed Recurring',tag:'Most chosen',color:'t',price:'8–10% of rent / month',pay:'monthly',
+   pts:['We collect rent and track it every month','Aadhaar KYC of tenant + digital tripartite agreement','6-month lock-in backed by tenant deposit','Free tenant replacement within 15 days','Neutral support for both sides']},
+  {id:'speed',name:'Speed-Linked One-Time',tag:'Pay only on success',color:'g',price:'50% → 25% of one month\'s rent',pay:'success',
+   pts:['Room filled in 0–15 days: 50% of one month\'s rent','Filled after 16+ days: only 25%','Timer pauses if you reject a verified lead','Aadhaar KYC + 1-page handover included','No monthly management fees after shifting']}
+ ],
+ tenant:[
+  {id:'free',name:'Free',tag:'Start here',color:'',amount:0,price:'₹0',
+   pts:['Browse all verified listings','Video walkthroughs','2 verified shortlist calls via our desk','Owner number stays private (no spam)']},
+  {id:'std',name:'Standard Assisted',tag:'Best value',color:'b',amount:500,later:500,price:'₹500 now + ₹500 at booking',
+   pts:['5 guided verified visits','Digital rent agreement','Pre-shift booking','Total ₹1,000 vs ₹2,000–₹4,000 broker fee']},
+  {id:'assured',name:'Assured Priority',tag:'Money-back',color:'t',amount:2000,price:'₹2,000 (₹1,000 fee + ₹1,000 deposit)',
+   pts:['Up to 15 visits, priority slots','30-day 100% money-back if no room','Stay 6 months → ₹1,000 cashback','Leave early → deposit covers owner replacement']}
+ ]
+};
+
+const SERVICES=[
+ {id:'toto',name:'Toto / mini-tempo shifting',icon:'truck',c:'g',from:'from ₹350',opts:['Toto (small load)','Mini-tempo (full room)','Tempo + 2 helpers']},
+ {id:'clean',name:'Room deep cleaning',icon:'spark',c:'t',from:'from ₹499',opts:['Single room','1 BHK','2 BHK+']},
+ {id:'fix',name:'Electrician / plumber',icon:'wrench',c:'b',from:'from ₹149 visit',opts:['Electrician','Plumber','Both']},
+ {id:'net',name:'Broadband (Jio / Airtel)',icon:'wifi',c:'k',from:'from ₹399 / month',opts:['Jio Fiber','Airtel Xstream','Either, cheapest']},
+ {id:'tiffin',name:'Verified tiffin service',icon:'food',c:'g',from:'from ₹1,800 / month',opts:['Veg, lunch + dinner','Veg, dinner only','Non-veg, lunch + dinner']}
+];
+
+/* ================= state ================= */
+const S={
+  view:'home',params:{},hist:[],
+  f:{q:'',type:'All',budget:'any',furn:'Any',gender:'Any',avail:'Any',sort:'new'},
+  planTab:null,tutorTab:'find',payM:'upi',payApp:'gpay',bank:'',postPhotos:[],drafts:{},pending:null,installEvt:null
+};
+const user=()=>DB.get('user',null);
+const brand=()=>DB.get('brand','GharSetu');
+const city=()=>DB.get('city','Bhagalpur');
+const shortl=()=>DB.get('short',[]);
+const myList=()=>DB.get('mylist',[]);
+const allList=()=>[...myList(),...BASE];
+const subs=()=>DB.get('subs',{tenant:'free',owner:null});
+const reqs=()=>DB.get('reqs',[]);
+const pays=()=>DB.get('pays',[]);
+const addReq=r=>{const a=reqs();a.unshift({id:uid('r'),at:stamp(),status:'Requested',...r});DB.set('reqs',a)};
+const getL=id=>allList().find(l=>l.id===id);
+const photoUrl=p=>p.src||roomImg(p.k,p.seed);
+
+/* ================= UI helpers ================= */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function openSheet(html,after){const s=$('#sheet');s.innerHTML='<div class="grab"></div>'+html;s.classList.add('on');$('#scrim').classList.add('on');$('#drawer').classList.remove('on');s.scrollTop=0;fillDrafts(s);after&&after(s)}
+function closeSheet(){$('#sheet').classList.remove('on');if(!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
+function closeAll(){const wasF=S.filtersOpen;S.filtersOpen=false;$('#sheet').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');if(wasF&&S.view==='search')render('search')}
+const sheetHead=t=>`<div class="sh"><h2>${t}</h2><button class="ib" type="button" data-a="closeall" aria-label="Close">${ic('x')}</button></div>`;
+function ask(text,yes,fn,danger){openSheet(`${sheetHead('Are you sure?')}<p class="muted" style="margin-bottom:16px">${text}</p><div class="two"><button class="btn line" data-a="closeall">Cancel</button><button class="btn ${danger?'danger':''}" data-a="askyes">${yes}</button></div>`);S.askFn=fn}
+
+/* drafts: keep half-filled forms if the page reloads */
+function saveDraft(el){const f=el.closest('form[data-f]');if(!f||!el.name||el.type==='file')return;(S.drafts[f.dataset.f]||(S.drafts[f.dataset.f]={}))[el.name]=el.value}
+function fillDrafts(root){root.querySelectorAll('form[data-f]').forEach(f=>{const d=S.drafts[f.dataset.f];if(!d)return;for(const k in d){const el=f.elements[k];if(el&&el.type!=='file'&&!(el instanceof RadioNodeList)){el.value=d[k];if(el.type==='hidden'){const g=f.querySelector(`[data-group="${k}"]`);g&&g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',(','+d[k]+',').includes(','+c.dataset.v+',')))}}}})}
+
+/* ================= router ================= */
+const TABS=['home','shortlist','post','plans','profile'];
+const TITLES={search:'Find a home',detail:'Property details',shortlist:'Shortlist',post:'Post your property',plans:'Plans & pricing',checkout:'Secure checkout',success:'Payment done',services:'Relocation services',tutors:'Stay & Earn tutors',profile:'My profile',requests:'My requests',payments:'Payments',help:'Help & FAQ',about:'About & settings',mylistings:'My listings'};
+function go(v,params){
+  if(params)S.params[v]=params;
+  closeAll();
+  if(location.hash.slice(1)!==v){S.hist.push(S.view);try{location.hash=v}catch(e){render(v)}}else render(v);
+}
+function back(){if(S.hist.length){history.back()}else go('home')}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'home';if(S.hist.length&&S.hist[S.hist.length-1]===v)S.hist.pop();render(VIEWS[v]?v:'home')});
+
+function render(v){
+  if(!VIEWS[v])v='home';
+  if(v!=='welcome'&&!user()&&!DB.get('seen',false)){v='welcome'}
+  S.view=v;
+  document.body.classList.toggle('full',v==='welcome'||v==='success');
+  drawTop();drawNav();
+  const el=$('#view');el.innerHTML=VIEWS[v]();
+  fillDrafts(el);
+  afterRender(el);
+  window.scrollTo(0,0);
+}
+function afterRender(el){
+  el.querySelectorAll('.gtrack').forEach(t=>t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/(t.clientWidth||1));t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true}));
+}
+function drawTop(){
+  const v=S.view,b=brand();
+  if(TABS.includes(v)||v==='search'){
+    $('#top').innerHTML=`<button class="ib" data-a="menu" aria-label="Open menu">${ic('menu')}</button>
+    <div class="ttl brand"><span class="logo">${ic('home')}</span><span>${v==='home'||v==='search'?esc(b):esc(TITLES[v])}</span></div>
+    ${v==='home'||v==='search'?`<button class="citychip" data-a="city" aria-label="Change city">${ic('pin')}${esc(city())}${ic('chevD')}</button>`:''}`;
+  }else{
+    $('#top').innerHTML=`<button class="ib" data-a="back" aria-label="Go back">${ic('back')}</button><div class="ttl">${esc(TITLES[v]||b)}</div><button class="ib" data-a="menu" aria-label="Open menu">${ic('menu')}</button>`;
+  }
+}
+function drawNav(){
+  const v=S.view,n=shortl().length;
+  const it=[['home','home','Home'],['shortlist','heart','Shortlist'],['post','plus','Post'],['plans','tag','Plans'],['profile','user','Profile']];
+  $('#nav').innerHTML=it.map(([k,i,l])=>k==='post'?`<button class="post ${v===k?'on':''}" data-a="go" data-v="post" aria-label="Post property"><span class="pb">${ic('plus')}</span>${l}</button>`
+   :`<button class="${v===k||(k==='home'&&v==='search')?'on':''} relb" data-a="go" data-v="${k}" aria-label="${l}">${ic(i)}${l}${k==='shortlist'&&n?`<span class="badgec" style="right:22%">${n}</span>`:''}</button>`).join('');
+}
+function drawDrawer(){
+  const u=user(),b=brand(),v=S.view;
+  const items=[['home','home','Home'],['search','search','Search rooms, PGs, flats'],['shortlist','heart','Shortlist'],['post','plus','Post your property'],['mylistings','building','My listings'],null,
+   ['plans','tag','Plans & pricing'],['services','truck','Relocation services'],['tutors','book','Stay & Earn tutors'],null,
+   ['requests','list','My requests & visits'],['payments','card','Payments'],['profile','user','My profile'],['help','help','Help & FAQ'],['about','gear','About & settings']];
+  $('#drawer').innerHTML=`<div class="dh"><b>${esc(b)}</b><span>${u?esc(u.name)+' · '+esc(roleName(u.role)):'Verified homes, no broker'}</span></div>
+  <nav>${items.map(x=>x?`<button data-a="go" data-v="${x[0]}" class="${v===x[0]?'on':''}">${ic(x[1])}${x[2]}</button>`:'<hr>').join('')}
+  <hr><button data-a="install">${ic('download')}Install app on phone</button>
+  ${u?`<button data-a="logout">${ic('logout')}Log out</button>`:`<button data-a="login">${ic('user')}Log in / Sign up</button>`}</nav>`;
+}
+const roleName=r=>({tenant:'Tenant',owner:'Owner',tutor:'Student tutor'}[r]||'Guest');
+
+/* ================= listing card ================= */
+function gallery(l,big){
+  const ph=l.photos.length?l.photos:[{k:'outside',seed:7}];
+  const on=shortl().includes(l.id);
+  return `<div class="gal"><div class="gtrack" aria-label="Photos">${ph.map((p,i)=>`<img src="${photoUrl(p)}" alt="Photo ${i+1} of ${esc(l.title)}" loading="lazy">`).join('')}</div>
+  ${ph.length>1?`<div class="dots">${ph.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+  <div class="badges">${l.verified?`<span class="bd">${ic('shield')}KYC Verified</span>`:`<span class="bd pend">${ic('info')}Verification pending</span>`}${l.geo?`<span class="bd geo">${ic('pin')}Geo-tagged</span>`:''}</div>
+  ${big?'':`<button class="heart ${on?'on':''}" data-a="short" data-id="${l.id}" aria-label="${on?'Remove from':'Add to'} shortlist" aria-pressed="${on}">${ic('heart')}</button>`}
+  ${big&&ph.length>1?`<button class="navb p" data-a="gprev" aria-label="Previous photo">${ic('back')}</button><button class="navb n" data-a="gnext" aria-label="Next photo">${ic('chevR')}</button>`:''}</div>`;
+}
+function card(l){
+  return `<article class="lcard">${gallery(l)}
+  <div class="lbody" data-a="open" data-id="${l.id}" role="button" tabindex="0" aria-label="Open ${esc(l.title)}">
+   <div class="price">${rs(l.rent)} <small>/ month</small></div>
+   <h3>${esc(l.title)}</h3>
+   <div class="loc">${ic('pin')}${esc(l.loc)}, ${esc(l.city)}</div>
+   <div class="meta"><span class="pill t">${esc(l.type)}</span><span class="pill">${esc(l.furn)==='Semi'?'Semi-furnished':esc(l.furn)}</span><span class="pill">For ${esc(l.gender==='Any'?'anyone':l.gender.toLowerCase())}</span>${l.avail==='now'?'<span class="pill k">Available now</span>':`<span class="pill g">From ${nice(l.avail)}</span>`}</div>
+  </div></article>`;
+}
+
+/* ================= filtering ================= */
+const BUD={any:[0,1e9,'Any budget'],u3:[0,2999,'Under ₹3k'],'3-6':[3000,6000,'₹3k–₹6k'],'6-8':[6001,8000,'₹6k–₹8k'],'8+':[8001,1e9,'Above ₹8k']};
+function filtered(){
+  const f=S.f,q=f.q.trim().toLowerCase(),[lo,hi]=BUD[f.budget];
+  let a=allList().filter(l=>l.city===city()&&(f.type==='All'||l.type===f.type)&&l.rent>=lo&&l.rent<=hi&&(f.furn==='Any'||l.furn===f.furn)
+   &&(f.gender==='Any'||l.gender===f.gender||l.gender==='Any')&&(f.avail==='Any'||(f.avail==='now'?l.avail==='now':(l.avail==='now'||l.avail<=today(15))))
+   &&(!q||(l.title+' '+l.loc+' '+l.type).toLowerCase().includes(q)));
+  if(f.sort==='low')a.sort((x,y)=>x.rent-y.rent);else if(f.sort==='high')a.sort((x,y)=>y.rent-x.rent);else a.sort((x,y)=>(x.days||0)-(y.days||0));
+  return a;
+}
+const activeF=()=>['type','budget','furn','gender','avail'].filter(k=>S.f[k]!==({type:'All',budget:'any'}[k]||'Any')).length;
+const chipRow=(key,opts,act='fset')=>opts.map(([v,l])=>`<button type="button" class="chip" data-a="${act}" data-k="${key}" data-v="${v}" aria-pressed="${S.f[key]===v}">${l}</button>`).join('');
+
+/* ================= views ================= */
+const VIEWS={
+welcome(){
+  return `<div class="welcome"><div class="art"><div style="display:flex;align-items:center;gap:10px"><span class="logo" style="width:40px;height:40px;border-radius:12px;background:#fff;color:var(--brand);display:grid;place-items:center">${ic('home')}</span><b style="font-size:22px">${esc(brand())}</b></div>
+  <h1>Verified rooms, PGs and flats. No broker.</h1><p style="opacity:.9">Fixed ₹1,000 fee instead of ₹2,000–₹4,000 broker charges. Bhagalpur, Muzaffarpur and Darbhanga.</p>
+  <img src="${roomImg('bed',41)}" alt="A bright, furnished room"></div><div></div>
+  <div class="acts"><button class="btn block gbtn" data-a="glogin">${GLOGO}Continue with Google</button>
+  <button class="btn block" data-a="plogin">${ic('phone')}Continue with phone number</button>
+  <button class="link" data-a="skip">Just browse for now</button>
+  <p class="small muted" style="text-align:center">By continuing you agree to our terms and privacy policy.</p></div></div>`;
+},
+home(){
+  const u=user(),c=city(),all=allList().filter(l=>l.city===c),mid=all.filter(l=>l.rent>=3000&&l.rent<=6000).length;
+  const feat=all.filter(l=>l.featured);const fresh=[...all].sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,4);
+  const showInst=!DB.get('instHide',false)&&!matchMedia('(display-mode: standalone)').matches;
+  return `<section class="hero"><p style="opacity:.9">${u?'Namaste, '+esc(u.name.split(' ')[0]):'Namaste'}</p>
+  <h1>Find a verified home in <span>${esc(c)}</span></h1>
+  <form class="sbar" data-f="hsearch" role="search"><span style="color:var(--muted)">${ic('search')}</span><input name="q" class="" placeholder="Area, college or landmark" aria-label="Search area" autocomplete="off"><button class="go">Search</button></form>
+  <div class="types">${[['All','grid','All'],['Room','door','Room'],['PG','users','PG'],['Flat','building','Flat']].map(([t,i,l])=>`<button data-a="type" data-v="${t}">${ic(i)}${l}</button>`).join('')}</div>
+  <button class="deal" data-a="budget" data-v="3-6">${ic('star')}<span><b>₹3k–₹6k rooms</b><br><span class="small">Most searched · ${mid} verified in ${esc(c)}</span></span><span class="pill g">View</span></button>
+  </section>
+  ${showInst?`<div class="install">${ic('download')}<div style="flex:1"><b>Install ${esc(brand())}</b><p class="small muted">Opens like an app, works on slow internet.</p></div><button class="btn" data-a="install">Install</button><button class="ib" data-a="insthide" aria-label="Dismiss">${ic('x')}</button></div>`:''}
+  <div class="sec"><div class="quick">
+   <button data-a="go" data-v="post"><span class="q g">${ic('camera')}</span>Post property</button>
+   <button data-a="go" data-v="plans"><span class="q">${ic('tag')}</span>Plans</button>
+   <button data-a="go" data-v="services"><span class="q b">${ic('truck')}</span>Shifting & services</button>
+   <button data-a="go" data-v="tutors"><span class="q k">${ic('book')}</span>Tutors</button></div></div>
+  <div class="sec"><div class="sech"><h2>Verified picks</h2><button class="link" data-a="go" data-v="search">See all</button></div>
+  ${feat.length?`<div class="hscroll">${feat.map(card).join('')}</div>`:'<p class="muted">New verified picks are coming soon in this city.</p>'}</div>
+  <div class="sec"><h2 style="margin-bottom:12px">Why people choose us</h2><div class="why">
+   <div><span class="wi">${ic('rupee')}</span><p><b>₹1,000 fixed fee</b><br><span class="small muted">Local brokers charge ₹2,000–₹4,000</span></p></div>
+   <div><span class="wi">${ic('shield')}</span><p><b>KYC + geo-verified homes</b><br><span class="small muted">Every owner is called and checked</span></p></div>
+   <div><span class="wi">${ic('truck')}</span><p><b>Toto, tiffin and Wi-Fi in one tap</b><br><span class="small muted">Fixed rates, no haggling</span></p></div></div></div>
+  <div class="sec"><div class="sech"><h2>Newly listed</h2><button class="link" data-a="go" data-v="search">See all ${all.length}</button></div><div class="list">${fresh.map(card).join('')}</div></div>
+  <div class="sec" style="padding-bottom:20px"><button class="btn block ghost" data-a="go" data-v="search">${ic('search')}Browse all ${all.length} homes in ${esc(c)}</button></div>`;
+},
+search(){
+  const r=filtered(),n=activeF();
+  return `<div class="sec" style="display:grid;gap:12px">
+  <div class="toolbar"><form class="sbar" data-f="ssearch" role="search"><span style="color:var(--muted)">${ic('search')}</span><input name="q" value="${esc(S.f.q)}" placeholder="Area, college or landmark" aria-label="Search area" autocomplete="off"><button class="go" aria-label="Search">Go</button></form>
+  <button class="fbtn" data-a="filters" aria-label="Filters">${ic('filter')}${n?`<span class="badgec">${n}</span>`:''}</button></div>
+  <div class="chips row">${chipRow('type',[['All','All'],['Room','Room'],['PG','PG'],['Flat','Flat']])}</div>
+  <div class="chips row">${chipRow('budget',Object.entries(BUD).map(([k,v])=>[k,v[2]]))}</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b>${r.length} home${r.length===1?'':'s'} in ${esc(city())}</b>
+  <select class="in" style="width:auto;min-height:42px" data-a2="sort" aria-label="Sort"><option value="new" ${S.f.sort==='new'?'selected':''}>Newest</option><option value="low" ${S.f.sort==='low'?'selected':''}>Rent: low to high</option><option value="high" ${S.f.sort==='high'?'selected':''}>Rent: high to low</option></select></div>
+  ${r.length?`<div class="list">${r.map(card).join('')}</div>`:`<div class="empty"><span class="ei">${ic('search')}</span><h3>No homes match these filters</h3><p class="muted">Try a wider budget or another type.</p><button class="btn" data-a="freset">Clear filters</button></div>`}</div>`;
+},
+detail(){
+  const l=getL((S.params.detail||{}).id);
+  if(!l)return `<div class="empty"><span class="ei">${ic('info')}</span><h3>This listing is no longer available</h3><button class="btn" data-a="go" data-v="search">Browse homes</button></div>`;
+  const on=shortl().includes(l.id),am=l.amen.map(a=>AMEN[a]).filter(Boolean);
+  const m=l.ownerPhone||'9800000000';
+  return `${gallery(l,true)}<div class="dwrap">
+  <div><div class="meta" style="margin:0 0 6px"><span class="pill t">${esc(l.type)}</span>${l.mine?'<span class="pill g">Your listing</span>':''}<span class="pill">Posted ${l.days||0} day${l.days===1?'':'s'} ago</span></div>
+  <h1 style="font-size:24px">${esc(l.title)}</h1><div class="loc" style="margin-top:4px">${ic('pin')}${esc(l.loc)}, ${esc(l.city)}</div></div>
+  <div class="dprice"><div><span class="small muted">Rent</span><b>${rs(l.rent)}</b><span class="small muted">per month</span></div><div><span class="small muted">Deposit</span><b>${rs(l.dep)}</b><span class="small muted">refundable</span></div><div class="hi"><span class="small muted">Our fee</span><b>₹1,000</b><span class="small muted">one time</span></div></div>
+  <p class="note small">Brokers here charge ₹2,000–₹4,000. You pay a fixed ₹1,000, with KYC and a digital rent agreement included.</p>
+  <div class="facts"><div><span>Furnishing</span><b>${esc(l.furn==='Semi'?'Semi-furnished':l.furn)}</b></div><div><span>Best for</span><b>${esc(l.gender==='Any'?'Anyone':l.gender)}</b></div><div><span>Available</span><b>${l.avail==='now'?'Now':nice(l.avail)}</b></div><div><span>Size</span><b>${l.size?esc(l.size)+' sq ft':'—'}</b></div></div>
+  <div><h3 style="margin-bottom:10px">What you get</h3>${am.length?`<div class="amen">${am.map(([n,i])=>`<div>${ic(i)}${n}</div>`).join('')}</div>`:'<p class="muted">Basic room. Ask the desk for details.</p>'}</div>
+  <div><h3 style="margin-bottom:6px">About this home</h3><p class="muted">${esc(l.desc)}</p></div>
+  <div><h3 style="margin-bottom:10px">Location</h3><div class="map">${mapSVG(l)}</div><p class="small muted" style="margin-top:6px">Exact address is shared after your visit is confirmed.</p></div>
+  <div class="owner"><span class="av">${esc((l.owner||'O').slice(0,1))}</span><div style="flex:1"><b>${esc(l.owner)}</b><p class="small muted">Owner · +91 ${m.slice(0,2)}XXX XXX${m.slice(-2)}</p></div><button class="btn ghost" style="min-height:44px" data-a="desk" data-id="${l.id}">${ic('phone')}Desk</button></div>
+  <p class="small muted">${ic('lock')} Owner numbers stay hidden. Calls go through our desk so nobody gets spam or fake promises.</p></div>
+  <div class="sticky"><button class="ib ${on?'on':''}" data-a="short" data-id="${l.id}" aria-label="${on?'Remove from':'Add to'} shortlist" aria-pressed="${on}">${ic('heart')}</button><button class="btn" data-a="visit" data-id="${l.id}">${ic('cal')}Request verified visit</button></div>`;
+},
+shortlist(){
+  const ids=shortl(),a=ids.map(getL).filter(Boolean);
+  return `<div class="sec">${a.length?`<p class="muted" style="margin-bottom:12px">${a.length} saved home${a.length===1?'':'s'}. Tap the heart to remove.</p><div class="list">${a.map(card).join('')}</div>`
+   :`<div class="empty"><span class="ei">${ic('heart')}</span><h3>No saved homes yet</h3><p class="muted">Tap the heart on any home to save it here.</p><button class="btn" data-a="go" data-v="search">Browse homes</button></div>`}</div>`;
+},
+post(){
+  const u=user();
+  if(!u)return loginCard('Log in to post your property','Owners list for free. We verify, click photos and bring tenants.');
+  const amen=Object.entries(AMEN).map(([k,[n]])=>[k,n]);
+  return `<div class="sec"><form data-f="post" novalidate>
+  <div class="note t small">${ic('info')} Listing is free. Our scout verifies it (KYC + geo-tag) and it goes live with a “KYC Verified” badge.</div>
+  <div><h3 style="margin-bottom:8px">Room photos</h3>
+   <div class="upl"><label>${ic('camera')}Take photo<input type="file" accept="image/*" capture="environment" data-up="1"></label><label>${ic('image')}From gallery<input type="file" accept="image/*" multiple data-up="1"></label></div>
+   <p class="small muted" style="margin:8px 0 6px">Good photos get 3× more calls. Click in daylight, hold the phone sideways, and cover:</p>
+   <div class="shots">${['Bedroom','Kitchen','Bathroom','Outside + To-Let board','Street view'].map(s=>`<span class="pill t">${s}</span>`).join('')}</div>
+   <div class="thumbs" id="thumbs" style="margin-top:10px">${thumbs()}</div></div>
+  <div class="f">What are you renting?<input type="hidden" name="type" value="Room"><div class="chips" data-group="type">${['Room','PG','Flat'].map(t=>`<button type="button" class="chip" data-a="pick" data-v="${t}" aria-pressed="${t==='Room'}">${t}</button>`).join('')}</div></div>
+  <label class="f">Title<input class="in" name="title" maxlength="60" placeholder="e.g. Bright room near college"></label>
+  <div class="two"><label class="f">City<select class="in" name="city">${CITIES.map(c=>`<option ${c===city()?'selected':''}>${c}</option>`).join('')}</select></label><label class="f">Area / locality<input class="in" name="loc" maxlength="40" placeholder="e.g. Tilkamanjhi"></label></div>
+  <div class="two"><label class="f">Monthly rent (₹)<input class="in" name="rent" inputmode="numeric" placeholder="4000"></label><label class="f">Deposit (₹)<input class="in" name="dep" inputmode="numeric" placeholder="8000"></label></div>
+  <div class="f">Furnishing<input type="hidden" name="furn" value="Semi"><div class="chips" data-group="furn">${[['Furnished','Furnished'],['Semi','Semi'],['Unfurnished','Unfurnished']].map(([v,l])=>`<button type="button" class="chip" data-a="pick" data-v="${v}" aria-pressed="${v==='Semi'}">${l}</button>`).join('')}</div></div>
+  <div class="f">Who can stay?<input type="hidden" name="gender" value="Any"><div class="chips" data-group="gender">${['Any','Boys','Girls','Family'].map(v=>`<button type="button" class="chip" data-a="pick" data-v="${v}" aria-pressed="${v==='Any'}">${v}</button>`).join('')}</div></div>
+  <label class="f">Available from<input class="in" type="date" name="avail" min="${today()}" value="${today()}"></label>
+  <div class="f">Facilities<input type="hidden" name="amen" value=""><div class="chips" data-group="amen" data-multi="1">${amen.map(([k,n])=>`<button type="button" class="chip" data-a="pick" data-v="${k}" aria-pressed="false">${n}</button>`).join('')}</div></div>
+  <label class="f">Short description<textarea class="in" name="desc" maxlength="300" placeholder="Nearby college, market, rules, water timing…"></textarea></label>
+  <button type="button" class="btn line block" data-a="geotag">${ic('locate')}Add my current location (geo-tag)</button><input type="hidden" name="geo" value="">
+  <p class="err" id="perr"></p>
+  <button class="btn gold block">${ic('check')}Post property</button></form></div>`;
+},
+mylistings(){
+  const a=myList();
+  return `<div class="sec">${a.length?`<div class="list">${a.map(l=>`<div class="rowi"><img src="${photoUrl(l.photos[0]||{k:'outside',seed:7})}" alt="" style="width:70px;height:56px;border-radius:10px;object-fit:cover"><div class="g1"><b>${esc(l.title)}</b><span class="small muted">${rs(l.rent)}/mo · ${esc(l.loc)} · Verification pending</span></div><button class="ib" data-a="open" data-id="${l.id}" aria-label="View">${ic('chevR')}</button><button class="ib" data-a="dellist" data-id="${l.id}" aria-label="Delete listing">${ic('trash')}</button></div>`).join('')}</div>
+  <button class="btn block gold" style="margin-top:14px" data-a="go" data-v="post">${ic('plus')}Post another</button>`
+  :`<div class="empty"><span class="ei">${ic('building')}</span><h3>You haven't posted yet</h3><p class="muted">Post a room, PG or flat for free.</p><button class="btn gold" data-a="go" data-v="post">Post property</button></div>`}</div>`;
+},
+plans(){
+  const u=user(),tab=S.planTab||(u&&u.role==='owner'?'owner':'tenant'),sb=subs();
+  const list=PLANS[tab];
+  return `<div class="sec" style="display:grid;gap:14px">
+  <div class="seg" role="tablist"><button data-a="ptab" data-v="tenant" aria-pressed="${tab==='tenant'}">I need a home</button><button data-a="ptab" data-v="owner" aria-pressed="${tab==='owner'}">I'm an owner</button></div>
+  <p class="muted small">${tab==='tenant'?'50–75% cheaper than brokers. Owner numbers stay private.':'For all owner types. Zero rent loss with deposit-backed lock-in.'}</p>
+  ${list.map(p=>{const cur=tab==='tenant'?sb.tenant===p.id:sb.owner===p.id;
+   return `<div class="plan ${p.color}"><div class="ph"><div><span class="pill ${p.color==='g'?'g':'t'}">${p.tag}</span><h3 style="font-size:19px;margin-top:6px">${p.name}</h3></div>${cur?`<span class="pill k">${ic('check')} Active</span>`:''}</div>
+   <div class="amt">${p.price}</div><ul>${p.pts.map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>
+   ${cur?`<button class="btn line block" disabled>Your current plan</button>`:`<button class="btn block ${p.color==='g'?'gold':''}" data-a="buy" data-t="${tab}" data-id="${p.id}">${p.id==='free'?'Switch to Free':p.id==='speed'?'Activate, pay on success':p.id==='managed'?'Activate plan':'Buy for '+rs(p.amount)}</button>`}</div>`}).join('')}
+  <p class="small muted">Prices from our pilot plan in Bhagalpur. Taxes, if any, are shown at checkout.</p></div>`;
+},
+checkout(){
+  const o=S.params.checkout;
+  if(!o)return `<div class="empty"><span class="ei">${ic('card')}</span><h3>Nothing to pay right now</h3><button class="btn" data-a="go" data-v="plans">See plans</button></div>`;
+  const m=S.payM;
+  const apps=[['gpay','GPay','#4285F4'],['phonepe','PhonePe','#5f259f'],['paytm','Paytm','#00b9f1'],['bhim','BHIM','#f47920']];
+  const banks=['State Bank of India','Punjab National Bank','Bank of Baroda','Canara Bank','HDFC Bank','ICICI Bank','Axis Bank'];
+  return `<div class="sec" style="display:grid;gap:14px">
+  <div class="demo">${ic('info')}Demo mode: no real money is taken. Tap Pay to see the full flow.</div>
+  <div class="sum"><div><span>${esc(o.label)}</span><b>${rs(o.amount)}</b></div><div class="small muted"><span>${esc(o.note||'')}</span></div><div class="tot"><span>To pay</span><span>${rs(o.amount)}</span></div></div>
+  <div class="seg" style="grid-template-columns:repeat(3,1fr)"><button data-a="paym" data-v="upi" aria-pressed="${m==='upi'}">UPI</button><button data-a="paym" data-v="card" aria-pressed="${m==='card'}">Card</button><button data-a="paym" data-v="nb" aria-pressed="${m==='nb'}">Netbanking</button></div>
+  ${m==='upi'?`<div class="payopts">${apps.map(([k,n,c])=>`<button data-a="payapp" data-v="${k}" aria-pressed="${S.payApp===k}"><span class="appl" style="background:${c}">${n.slice(0,2)}</span>${n}${S.payApp===k?`<span style="margin-inline-start:auto;color:var(--brand)">${ic('check')}</span>`:''}</button>`).join('')}</div>
+   <p class="small muted">${ic('qr')} You'll approve the payment in your UPI app.</p>`
+  :m==='card'?`<div class="note b small">${ic('lock')} In the live app, card details are typed into the bank's own secure window (Razorpay), never stored by us. In this demo no card is needed.</div>`
+  :`<label class="f">Choose your bank<select class="in" data-a2="bank" aria-label="Bank"><option value="">Select bank</option>${banks.map(b=>`<option ${S.bank===b?'selected':''}>${b}</option>`).join('')}</select></label>`}
+  <button class="btn gold block" data-a="pay">${ic('lock')}Pay ${rs(o.amount)}</button>
+  <p class="small muted" style="text-align:center">${ic('shield')} Payments in the live app are processed by an RBI-licensed payment gateway.</p></div>`;
+  /* LIVE PAYMENTS: load https://checkout.razorpay.com/v1/checkout.js and in the "pay" action call
+     new Razorpay({key:'rzp_live_YOUR_KEY', amount:o.amount*100, currency:'INR', name:brand(), order_id: <from your server>, handler: res => markPaid(res.razorpay_payment_id)}).open();
+     Create the order on your own server with your secret key. Cashfree works the same way. */
+},
+success(){
+  const o=S.params.success||{};
+  return `<div class="done"><span class="tick">${ic('check')}</span><h1 style="font-size:26px">${o.amount?'Payment successful':'Plan activated'}</h1>
+  <p class="muted">${esc(o.label||'')}${o.amount?' · '+rs(o.amount):''}</p>${o.id?`<p class="small muted">Receipt ${esc(o.id)} · demo, no money taken</p>`:''}
+  <p>${esc(o.msg||'Our desk will message you on WhatsApp shortly.')}</p>
+  <button class="btn block" data-a="go" data-v="home">Go to home</button><button class="btn line block" data-a="go" data-v="${o.amount?'payments':'plans'}">${o.amount?'View payments':'View plans'}</button></div>`;
+},
+services(){
+  return `<div class="sec" style="display:grid;gap:12px"><p class="muted">Fixed-rate partners for moving in. Book once, we coordinate everything.</p>
+  ${SERVICES.map(s=>`<div class="svc"><span class="si" style="background:var(--${s.c==='g'?'goldtint':s.c==='b'?'bluetint':s.c==='k'?'oktint':'tint'});color:${s.c==='g'?'#b26a00':s.c==='b'?'var(--blue)':s.c==='k'?'var(--ok)':'var(--brand)'}">${ic(s.icon)}</span><div style="flex:1"><b>${s.name}</b><p class="small muted">${s.from}</p></div><button class="btn" data-a="svc" data-id="${s.id}">Book</button></div>`).join('')}
+  <p class="small muted">Sample prices from partner rates; the final quote is confirmed on call.</p></div>`;
+},
+tutors(){
+  const t=S.tutorTab,c=city(),list=TUTORS.filter(x=>x.city===c);
+  return `<div class="sec" style="display:grid;gap:14px">
+  <div class="seg"><button data-a="ttab" data-v="find" aria-pressed="${t==='find'}">Find a tutor</button><button data-a="ttab" data-v="join" aria-pressed="${t==='join'}">Become a tutor</button></div>
+  ${t==='find'?`<p class="muted small">College students verified with Aadhaar and college ID. Sample profiles in ${esc(c)}.</p>
+   ${(list.length?list:TUTORS.slice(0,2)).map(x=>`<div class="tutor"><div class="th"><span class="av">${esc(x.n.slice(0,1))}</span><div style="flex:1"><b>${esc(x.n)}</b><p class="small muted">${esc(x.col)}</p></div><span class="pill k">${ic('shield')} Verified</span></div>
+   <div class="meta" style="margin:0">${x.sub.map(s=>`<span class="pill t">${esc(s)}</span>`).join('')}<span class="pill">${esc(x.cls)}</span><span class="pill">${esc(x.mode)}</span></div>
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b>${rs(x.fee)} <span class="small muted">/ month</span></b><button class="btn" style="min-height:44px" data-a="treq" data-n="${esc(x.n)}">Request demo class</button></div></div>`).join('')}`
+  :`<div class="note t small">Students earn ₹3,000+ a month teaching near their room. We verify you, find families and collect fees on time.</div>
+   <form data-f="tjoin" novalidate>
+   <label class="f">Full name<input class="in" name="name" value="${esc((user()||{}).name||'')}" maxlength="40"></label>
+   <label class="f">College and course<input class="in" name="col" maxlength="60" placeholder="e.g. B.Sc. Maths, 2nd year"></label>
+   <div class="f">Subjects you can teach<input type="hidden" name="sub" value=""><div class="chips" data-group="sub" data-multi="1">${['Maths','Science','English','Hindi','Physics','Chemistry','Biology','Computer','Accounts'].map(s=>`<button type="button" class="chip" data-a="pick" data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
+   <div class="f">Classes<input type="hidden" name="cls" value=""><div class="chips" data-group="cls" data-multi="1">${['1–5','6–8','9–10','11–12'].map(s=>`<button type="button" class="chip" data-a="pick" data-v="${s}" aria-pressed="false">Class ${s}</button>`).join('')}</div></div>
+   <div class="two"><label class="f">Fee you expect (₹/month)<input class="in" name="fee" inputmode="numeric" placeholder="1500"></label><label class="f">Teach at<select class="in" name="mode"><option>Home</option><option>Online</option><option>Home + Online</option></select></label></div>
+   <div class="f">College ID photo<div class="upl" style="grid-template-columns:1fr"><label>${ic('camera')}<span id="idname">Add photo of college ID</span><input type="file" accept="image/*" data-idup="1"></label></div></div>
+   <p class="small muted">Aadhaar is checked in person by our team. Don't type your Aadhaar number here.</p>
+   <p class="err" id="terr"></p><button class="btn gold block">${ic('check')}Register as tutor</button></form>`}</div>`;
+},
+profile(){
+  const u=user();
+  if(!u)return loginCard('Log in to see your profile','Save homes, book visits and track payments.');
+  const sb=subs(),tp=PLANS.tenant.find(p=>p.id===sb.tenant),op=PLANS.owner.find(p=>p.id===sb.owner);
+  return `<div class="sec" style="display:grid;gap:16px">
+  <div class="prof"><span class="av">${esc(u.name.slice(0,1).toUpperCase())}</span><div style="flex:1"><h2>${esc(u.name)}</h2><p class="muted small">${u.phone?'+91 '+esc(u.phone):esc(u.email||'')} · ${u.via==='google'?'Google':'Phone'} login</p></div><button class="ib" data-a="editname" aria-label="Edit name">${ic('edit')}</button></div>
+  <button class="rowi" data-a="role" style="text-align:start;width:100%"><span class="av" style="width:40px;height:40px">${ic(u.role==='owner'?'building':u.role==='tutor'?'book':'door')}</span><span class="g1"><b>${roleName(u.role)}</b><span class="small muted">Tap to switch role</span></span>${ic('chevR')}</button>
+  <div class="stat"><button data-a="go" data-v="shortlist"><b>${shortl().length}</b>Saved</button><button data-a="go" data-v="requests"><b>${reqs().length}</b>Requests</button><button data-a="go" data-v="mylistings"><b>${myList().length}</b>Listings</button></div>
+  <div class="rowi"><span class="av" style="width:40px;height:40px">${ic('tag')}</span><span class="g1"><b>${tp?tp.name:'Free'} plan</b><span class="small muted">${op?'Owner: '+op.name:'No owner plan yet'}</span></span><button class="btn ghost" style="min-height:40px" data-a="go" data-v="plans">Change</button></div>
+  <div class="menu-l">${[['requests','list','My requests & visits'],['payments','card','Payments'],['mylistings','building','My listings'],['services','truck','Relocation services'],['tutors','book','Stay & Earn tutors'],['help','help','Help & FAQ'],['about','gear','About & settings']].map(([v,i,l])=>`<button data-a="go" data-v="${v}">${ic(i)}<span>${l}</span>${ic('chevR')}</button>`).join('')}
+  <button data-a="install">${ic('download')}<span>Install app on phone</span>${ic('chevR')}</button>
+  <button data-a="logout" style="color:var(--heart)">${ic('logout')}<span>Log out</span></button></div></div>`;
+},
+requests(){
+  const a=reqs();
+  const icn={visit:'cal',call:'phone',service:'truck',tutor:'book',tutorReg:'book',callback:'phone',notify:'bell'};
+  return `<div class="sec">${a.length?`<div class="list">${a.map(r=>`<div class="rowi"><span class="av" style="width:42px;height:42px">${ic(icn[r.kind]||'list')}</span><div class="g1"><b>${esc(r.title)}</b><span class="small muted">${esc(r.detail||'')}</span><span class="small muted">${esc(r.at)}</span></div><span class="pill g">${esc(r.status)}</span><button class="ib" data-a="delreq" data-id="${r.id}" aria-label="Cancel request">${ic('x')}</button></div>`).join('')}</div>`
+  :`<div class="empty"><span class="ei">${ic('list')}</span><h3>No requests yet</h3><p class="muted">Visit requests, service bookings and tutor requests show up here.</p><button class="btn" data-a="go" data-v="search">Find a home</button></div>`}</div>`;
+},
+payments(){
+  const a=pays();
+  return `<div class="sec">${a.length?`<div class="demo" style="margin-bottom:12px">${ic('info')}Demo receipts. No real money was taken.</div><div class="list">${a.map(p=>`<div class="rowi"><span class="av" style="width:42px;height:42px">${ic('rupee')}</span><div class="g1"><b>${esc(p.item)}</b><span class="small muted">${esc(p.method)} · ${esc(p.at)}</span><span class="small muted">Receipt ${esc(p.id)}</span></div><b>${rs(p.amount)}</b></div>`).join('')}</div>`
+  :`<div class="empty"><span class="ei">${ic('card')}</span><h3>No payments yet</h3><p class="muted">Plans you buy show up here.</p><button class="btn" data-a="go" data-v="plans">See plans</button></div>`}</div>`;
+},
+help(){
+  const q=[['How much do I pay?','Tenants pay a fixed ₹1,000 (₹500 for 5 guided visits + ₹500 at booking for the digital agreement). Brokers usually charge ₹2,000–₹4,000.'],
+  ['Why is the owner\'s number hidden?','So owners don\'t get spam calls and tenants don\'t get fake promises. Our desk connects you, records the deal and stays neutral if anything goes wrong.'],
+  ['What does “KYC Verified” mean?','Our team has called the owner, checked their Aadhaar and confirmed the room is really vacant.'],
+  ['What does “Geo-tagged” mean?','A scout visited the home and saved its exact location with photos, so the place is real.'],
+  ['Can I get my money back?','On the Assured Priority plan, yes: 100% back within 30 days if we can\'t find you a room.'],
+  ['I\'m an owner. What does it cost?','Listing is free. Pick Managed Recurring (8–10% of rent monthly) or Speed-Linked (pay only once your room is filled).'],
+  ['How do tutors get paid?','Families pay monthly through the app. The tutor gets the fee and we keep 10%.']];
+  return `<div class="sec" style="display:grid;gap:10px">${q.map(([a,b])=>`<details class="faq"><summary>${a}</summary><p>${b}</p></details>`).join('')}
+  <div class="note t" style="margin-top:6px"><b>Still need help?</b><p class="small">Request a callback and our desk will call you.</p></div><button class="btn block" data-a="callback">${ic('phone')}Request a callback</button></div>`;
+},
+about(){
+  return `<div class="sec" style="display:grid;gap:14px">
+  <div class="note"><b>Founder setting: app name</b><p class="small">“${esc(brand())}” is a placeholder. Type your startup's name and it changes across the app.</p></div>
+  <form data-f="brand"><label class="f">App name<input class="in" name="brand" maxlength="24" value="${esc(brand())}"></label><button class="btn block">Save name</button></form>
+  <div><h3 style="margin-bottom:6px">Our mission</h3><p class="muted">Verified, affordable housing, relocation and student earning for India's Tier-2 and Tier-3 cities. Live in Bhagalpur, Muzaffarpur and Darbhanga.</p></div>
+  <div class="note b small"><b>Demo build.</b> Logins, payments and the ad slot are demo versions, ready to connect to Firebase, Razorpay and AdMob/AdSense. Everything you add is saved on this phone only.</div>
+  <button class="btn danger block" data-a="reset">${ic('trash')}Reset all demo data</button></div>`;
+}
+};
+
+function loginCard(h,p){return `<div class="empty"><span class="ei">${ic('user')}</span><h3>${h}</h3><p class="muted">${p}</p><div style="display:grid;gap:10px;width:100%;max-width:340px"><button class="btn block gbtn" data-a="glogin">${GLOGO}Continue with Google</button><button class="btn block" data-a="plogin">${ic('phone')}Continue with phone number</button></div></div>`}
+function thumbs(){return S.postPhotos.map((src,i)=>`<div><img src="${src}" alt="Uploaded photo ${i+1}"><button type="button" data-a="rmphoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')}
+function mapSVG(l){
+  let h=0;for(const ch of l.id+l.loc)h=(h*31+ch.charCodeAt(0))%997;const x=120+h%160,y=70+h%60;
+  return `<svg viewBox="0 0 400 200" role="img" aria-label="Map of ${esc(l.loc)}"><rect width="400" height="200" style="fill:var(--soft)"/>
+  <path d="M0 140C80 120 140 160 220 130S340 90 400 110" stroke="#9fc7e8" stroke-width="16" fill="none" opacity=".7"/>
+  <path d="M0 60h400M60 0v200M200 0v200M330 0v200M0 170h400" stroke="var(--line)" stroke-width="10"/>
+  <path d="M0 60h400M200 0v200" stroke="#f4c56a" stroke-width="4" opacity=".7"/>
+  <rect x="90" y="80" width="80" height="44" rx="6" fill="#cfe5d2" opacity=".8"/><rect x="230" y="18" width="70" height="30" rx="6" fill="#cfe5d2" opacity=".8"/>
+  <circle cx="${x}" cy="${y}" r="34" fill="#0d7a7f" opacity=".15"/><path d="M${x} ${y+16}s-14-12-14-24a14 14 0 0 1 28 0c0 12-14 24-14 24z" fill="#e8506a"/><circle cx="${x}" cy="${y-8}" r="5" fill="#fff"/>
+  <text x="${x}" y="${y+34}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" style="fill:var(--ink)">${esc(l.loc)}</text></svg>`;
+}
+
+/* ================= auth (demo) =================
+   LIVE LOGIN: add Firebase (firebase-app + firebase-auth compat from cdnjs/jsdelivr), then:
+   - Google: firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
+   - Phone:  new firebase.auth.RecaptchaVerifier('otp-btn',{size:'invisible'}); firebase.auth().signInWithPhoneNumber('+91'+phone, verifier) → confirm(otp)
+   Put your firebaseConfig keys where marked and call finishLogin() with the returned user. */
+function needLogin(fn){if(user())return fn();S.pending=fn;openLoginChoice()}
+function openLoginChoice(){openSheet(`${sheetHead('Log in to continue')}<div style="display:grid;gap:10px"><button class="btn block gbtn" data-a="glogin">${GLOGO}Continue with Google</button><button class="btn block" data-a="plogin">${ic('phone')}Continue with phone number</button></div>`)}
+function phoneSheet(){openSheet(`${sheetHead('Log in with phone')}<form data-f="phone" novalidate><label class="f">Mobile number<div class="phone"><span>+91</span><input class="in" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national"></div></label><p class="err" id="lerr"></p><button class="btn block" id="otp-btn">Send OTP</button></form>`,s=>s.querySelector('input').focus())}
+function otpSheet(phone){
+  openSheet(`${sheetHead('Enter OTP')}<form data-f="otp" novalidate><p class="muted">We sent a 6-digit code to +91 ${esc(phone)}. <button type="button" class="link" data-a="plogin" style="min-height:0;padding:0">Change</button></p>
+  <input class="in otp" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="6-digit OTP"><input type="hidden" name="phone" value="${esc(phone)}">
+  <div class="demo">${ic('info')}Demo: type 123456 (any 6 digits work)</div><p class="err" id="oerr"></p>
+  <button class="btn block">Verify and continue</button><button type="button" class="link" data-a="resend" id="resend" disabled>Resend OTP in 30s</button></form>`,s=>s.querySelector('.otp').focus());
+  let n=30;clearInterval(S.rt);S.rt=setInterval(()=>{const b=$('#resend');if(!b){clearInterval(S.rt);return}n--;if(n<=0){clearInterval(S.rt);b.disabled=false;b.textContent='Resend OTP'}else b.textContent=`Resend OTP in ${n}s`},1000);
+}
+function googleSheet(){openSheet(`${sheetHead('Sign in with Google')}<div class="demo" style="margin-bottom:12px">${ic('info')}Demo sign-in. The live app opens Google's own account picker.</div>
+  <form data-f="google" novalidate><label class="f">Your name<input class="in" name="name" maxlength="40" placeholder="Full name" autocomplete="name"></label><label class="f">Gmail address<input class="in" name="email" type="email" placeholder="you@gmail.com" autocomplete="email"></label><p class="err" id="gerr"></p><button class="btn block gbtn">${GLOGO}Continue</button></form>`)}
+function nameSheet(phone){openSheet(`${sheetHead('What should we call you?')}<form data-f="pname" novalidate><label class="f">Your name<input class="in" name="name" maxlength="40" placeholder="Full name" autocomplete="name"></label><input type="hidden" name="phone" value="${esc(phone)}"><p class="err" id="nerr"></p><button class="btn block">Continue</button></form>`,s=>s.querySelector('input').focus())}
+function roleSheet(first){
+  const r=(user()||{}).role;
+  openSheet(`${sheetHead(first?'How will you use the app?':'Switch role')}<div class="roles">
+  ${[['tenant','door','I need a room','Rooms, PGs and flats with a fixed fee','var(--tint)','var(--brand)'],['owner','building','I have a room to rent','Free listing, verified tenants','var(--goldtint)','#b26a00'],['tutor','book','I want to teach and earn','Students earn ₹3,000+ a month','var(--oktint)','var(--ok)']]
+   .map(([k,i,t,d,bg,c])=>`<button data-a="setrole" data-v="${k}" aria-pressed="${r===k}"><span class="ri" style="background:${bg};color:${c}">${ic(i)}</span><span><b>${t}</b><br><span class="small muted">${d}</span></span></button>`).join('')}</div>`)}
+function finishLogin(u){
+  const old=user(),role=old&&old.role||null;DB.set('user',{...u,role});DB.set('seen',true);
+  if(role){closeAll();toast('Welcome back, '+u.name.split(' ')[0]);afterLogin()}else roleSheet(true);
+}
+function afterLogin(){const p=S.pending;S.pending=null;if(S.view==='welcome'){go('home');if(p)p()}else if(p)p();else render(S.view)}
+
+/* ================= actions ================= */
+const A={
+ menu(){drawDrawer();$('#drawer').classList.add('on');$('#scrim').classList.add('on')},
+ closeall:closeAll,back,
+ go(t){go(t.dataset.v)},
+ open(t){go('detail',{id:t.dataset.id})},
+ type(t){S.f.type=t.dataset.v;go('search')},
+ budget(t){S.f.budget=t.dataset.v;go('search')},
+ fset(t){S.f[t.dataset.k]=t.dataset.v;if(t.closest('#sheet')){t.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));updApply()}else render('search')},
+ freset(){S.f={...S.f,type:'All',budget:'any',furn:'Any',gender:'Any',avail:'Any',q:''};closeAll();render('search')},
+ fapply(){closeAll();if(S.view!=='search')go('search')},
+ filters(){
+  S.filtersOpen=true;openSheet(`${sheetHead('Filters')}<div style="display:grid;gap:16px">
+  <div><h3 style="margin-bottom:8px">Budget</h3><div class="chips">${chipRow('budget',Object.entries(BUD).map(([k,v])=>[k,v[2]]))}</div></div>
+  <div><h3 style="margin-bottom:8px">Type</h3><div class="chips">${chipRow('type',[['All','All'],['Room','Room'],['PG','PG'],['Flat','Flat']])}</div></div>
+  <div><h3 style="margin-bottom:8px">Furnishing</h3><div class="chips">${chipRow('furn',[['Any','Any'],['Furnished','Furnished'],['Semi','Semi'],['Unfurnished','Unfurnished']])}</div></div>
+  <div><h3 style="margin-bottom:8px">For (PG / room)</h3><div class="chips">${chipRow('gender',[['Any','Any'],['Boys','Boys'],['Girls','Girls'],['Family','Family']])}</div></div>
+  <div><h3 style="margin-bottom:8px">Availability</h3><div class="chips">${chipRow('avail',[['Any','Any time'],['now','Available now'],['15','Within 15 days']])}</div></div>
+  <div class="two"><button class="btn line" data-a="freset">Reset</button><button class="btn" data-a="fapply" id="fapply">Show ${filtered().length}</button></div></div>`);
+ },
+ city(){openSheet(`${sheetHead('Choose your city')}<div class="menu-l">${CITIES.map(c=>`<button data-a="setcity" data-v="${c}">${ic('pin')}<span>${c}</span>${c===city()?`<span style="color:var(--brand)">${ic('check')}</span>`:''}</button>`).join('')}
+  ${SOON.map(c=>`<button data-a="notify" data-v="${c}">${ic('bell')}<span>${c} <span class="pill g">Coming soon</span></span><span class="small muted">Notify me</span></button>`).join('')}</div>`)},
+ setcity(t){DB.set('city',t.dataset.v);closeAll();render(S.view);toast('Showing homes in '+t.dataset.v)},
+ notify(t){const c=t.dataset.v;const a=DB.get('notify',[]);if(!a.includes(c)){a.push(c);DB.set('notify',a)}closeAll();toast("We'll tell you when we launch in "+c)},
+ short(t){const id=t.dataset.id,a=shortl(),i=a.indexOf(id);if(i>=0){a.splice(i,1);toast('Removed from shortlist')}else{a.push(id);toast('Saved to shortlist')}DB.set('short',a);
+  document.querySelectorAll(`[data-a="short"][data-id="${id}"]`).forEach(b=>{const on=i<0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove from':'Add to')+' shortlist')});
+  drawNav();if(S.view==='shortlist')render('shortlist')},
+ gprev(t){const tr=t.closest('.gal').querySelector('.gtrack');tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})},
+ gnext(t){const tr=t.closest('.gal').querySelector('.gtrack');tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})},
+ desk(t){const l=getL(t.dataset.id);openSheet(`${sheetHead('Talk via our desk')}<p class="muted" style="margin-bottom:14px">We call the owner of “${esc(l.title)}” for you, check the room is still free and call you back. The owner's number stays private.</p><button class="btn block" data-a="deskcall" data-id="${l.id}">${ic('phone')}Request a desk call</button>`)},
+ deskcall(t){needLogin(()=>{const l=getL(t.dataset.id);addReq({kind:'call',plan:subs().tenant,title:'Desk call: '+l.title,detail:l.loc+', '+l.city});closeAll();toast('Done. Our desk will call you soon.')})},
+ visit(t){needLogin(()=>visitSheet(t.dataset.id))},
+ pick(t){const g=t.closest('[data-group]'),f=t.closest('form'),multi=g.dataset.multi;
+  if(multi)t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');else g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));
+  const val=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.dataset.v).join(',');const h=f.elements[g.dataset.group];if(h){h.value=val;saveDraft(h)}},
+ glogin(){googleSheet()},plogin(){phoneSheet()},
+ resend(){toast('OTP sent again. Demo code: 123456');const b=$('#resend');if(b){b.disabled=true;b.textContent='OTP sent'}},
+ skip(){DB.set('seen',true);go('home')},
+ login(){openLoginChoice()},
+ logout(){ask('You will be logged out on this phone. Your saved data stays.','Log out',()=>{DB.del('user');S.pending=null;closeAll();toast('Logged out');go('home')})},
+ askyes(){const f=S.askFn;S.askFn=null;f&&f()},
+ setrole(t){const u=user();if(!u)return;u.role=t.dataset.v;DB.set('user',u);closeAll();toast('You are set up as '+roleName(u.role));afterLogin()},
+ role(){roleSheet(false)},
+ editname(){const u=user();openSheet(`${sheetHead('Edit name')}<form data-f="ename"><label class="f">Your name<input class="in" name="name" maxlength="40" value="${esc(u.name)}"></label><button class="btn block">Save</button></form>`)},
+ ptab(t){S.planTab=t.dataset.v;render('plans')},
+ buy(t){needLogin(()=>buyPlan(t.dataset.t,t.dataset.id))},
+ paym(t){S.payM=t.dataset.v;render('checkout')},
+ payapp(t){S.payApp=t.dataset.v;render('checkout')},
+ pay(){const o=S.params.checkout;if(!o)return;if(S.payM==='nb'&&!S.bank){toast('Please choose your bank');return}
+  openSheet(`<div class="done" style="padding:30px 10px"><span class="spin"></span><h2>Processing payment…</h2><p class="muted small">Demo mode. Please don't close the app.</p></div>`);
+  setTimeout(()=>{const id='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
+   const method=S.payM==='upi'?'UPI · '+({gpay:'GPay',phonepe:'PhonePe',paytm:'Paytm',bhim:'BHIM'}[S.payApp]):S.payM==='card'?'Card':'Netbanking · '+S.bank;
+   const a=pays();a.unshift({id,item:o.label,amount:o.amount,method,at:stamp()});DB.set('pays',a);
+   if(o.plan){const s=subs();s[o.plan.t]=o.plan.id;DB.set('subs',s)}
+   delete S.params.checkout;closeAll();go('success',{id,amount:o.amount,label:o.label,msg:o.msg})},1600)},
+ svc(t){needLogin(()=>svcSheet(t.dataset.id))},
+ ttab(t){S.tutorTab=t.dataset.v;render('tutors')},
+ treq(t){needLogin(()=>tutorReqSheet(t.dataset.n))},
+ install(){const e=S.installEvt;closeAll();if(e){e.prompt();e.userChoice.then(r=>{if(r.outcome==='accepted'){toast('Installing…');DB.set('instHide',true)}S.installEvt=null}).catch(()=>{})}
+  else openSheet(`${sheetHead('Install on your phone')}<ol style="margin:0;padding-inline-start:20px;display:grid;gap:10px"><li>Open this app in <b>Chrome</b> on your Android phone.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>The ${esc(brand())} icon appears on your home screen.</li></ol><p class="small muted" style="margin-top:12px">On iPhone: open in Safari, tap Share, then “Add to Home Screen”.</p><button class="btn block" style="margin-top:14px" data-a="closeall">Got it</button>`)},
+ insthide(){DB.set('instHide',true);render('home')},
+ adclose(){$('#ad').classList.add('hide');document.documentElement.style.setProperty('--adh','0px')},
+ rmphoto(t){S.postPhotos.splice(+t.dataset.i,1);$('#thumbs').innerHTML=thumbs()},
+ geotag(t){const h=t.closest('form').elements.geo;if(!navigator.geolocation){toast('Location not available. Our scout will geo-tag it during verification.');return}
+  t.textContent='Getting location…';navigator.geolocation.getCurrentPosition(p=>{h.value=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);t.innerHTML=ic('check')+' Location added';toast('Location added')},
+  ()=>{t.innerHTML=ic('locate')+' Add my current location (geo-tag)';toast('Location not available here. Our scout will geo-tag it during verification.')},{timeout:8000})},
+ dellist(t){ask('Delete this listing from your phone?','Delete',()=>{DB.set('mylist',myList().filter(l=>l.id!==t.dataset.id));DB.set('short',shortl().filter(x=>x!==t.dataset.id));closeAll();toast('Listing deleted');render('mylistings')},true)},
+ delreq(t){ask('Cancel this request?','Cancel request',()=>{DB.set('reqs',reqs().filter(r=>r.id!==t.dataset.id));closeAll();toast('Request cancelled');render('requests')},true)},
+ callback(){needLogin(()=>{addReq({kind:'callback',title:'Callback from help desk',detail:'We will call you'});toast('Callback requested');render(S.view)})},
+ reset(){ask('This removes your login, listings, shortlist, requests and demo payments from this phone.','Reset everything',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('gs_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.postPhotos=[];S.drafts={};S.hist=[];closeAll();toast('All demo data cleared');render('welcome')},true)}
+};
+function updApply(){const b=$('#fapply');if(b)b.textContent='Show '+filtered().length}
+
+function visitSheet(id){
+  const l=getL(id),sb=subs(),used=reqs().filter(r=>r.kind==='call'||r.kind==='visit').filter(r=>r.plan==='free').length,free=sb.tenant==='free',left=Math.max(0,2-used);
+  if(free&&left===0){openSheet(`${sheetHead('Free calls used')}<p class="muted" style="margin-bottom:14px">You've used your 2 free shortlist calls. Standard Assisted gives 5 guided visits for ₹500.</p><button class="btn block" data-a="buy" data-t="tenant" data-id="std">Get 5 visits for ₹500</button>`);return}
+  const u=user();
+  openSheet(`${sheetHead('Request verified visit')}<p class="muted small" style="margin-bottom:10px">${esc(l.title)} · ${esc(l.loc)}</p>
+  ${free?`<div class="note small" style="margin-bottom:12px">Free plan: this becomes a verified desk call (${left} of 2 left). <button type="button" class="link" style="min-height:0;padding:0" data-a="go" data-v="plans">Upgrade for guided visits</button></div>`:`<div class="note t small" style="margin-bottom:12px">${ic('shield')} Guided visit with our scout, covered by your plan.</div>`}
+  <form data-f="visit" novalidate><input type="hidden" name="id" value="${esc(id)}">
+  <label class="f">Your name<input class="in" name="name" maxlength="40" value="${esc(u.name)}"></label>
+  <label class="f">Mobile number<div class="phone"><span>+91</span><input class="in" name="phone" type="tel" inputmode="numeric" maxlength="10" value="${esc(u.phone||'')}"></div></label>
+  <label class="f">Date<input class="in" type="date" name="date" min="${today()}" value="${today(1)}"></label>
+  <div class="f">Time<input type="hidden" name="slot" value="Evening"><div class="chips" data-group="slot">${['Morning','Afternoon','Evening'].map(s=>`<button type="button" class="chip" data-a="pick" data-v="${s}" aria-pressed="${s==='Evening'}">${s}</button>`).join('')}</div></div>
+  <p class="err" id="verr"></p><button class="btn block">${ic('cal')}Confirm request</button></form>`);
+}
+function svcSheet(id){
+  const s=SERVICES.find(x=>x.id===id),u=user();
+  openSheet(`${sheetHead(s.name)}<form data-f="svc" novalidate><input type="hidden" name="id" value="${id}">
+  <div class="f">Choose<input type="hidden" name="opt" value="${esc(s.opts[0])}"><div class="chips" data-group="opt">${s.opts.map((o,i)=>`<button type="button" class="chip" data-a="pick" data-v="${esc(o)}" aria-pressed="${!i}">${esc(o)}</button>`).join('')}</div></div>
+  <div class="two"><label class="f">Date<input class="in" type="date" name="date" min="${today()}" value="${today(1)}"></label><label class="f">Area<input class="in" name="area" maxlength="40" placeholder="Locality"></label></div>
+  <label class="f">Mobile number<div class="phone"><span>+91</span><input class="in" name="phone" type="tel" inputmode="numeric" maxlength="10" value="${esc(u.phone||'')}"></div></label>
+  <label class="f">Anything else? (optional)<textarea class="in" name="note" maxlength="200" placeholder="Floor, items, timing…"></textarea></label>
+  <p class="err" id="serr"></p><button class="btn block">Book now</button></form>`);
+}
+function tutorReqSheet(n){
+  const u=user();
+  openSheet(`${sheetHead('Request a demo class')}<p class="muted small" style="margin-bottom:10px">with ${esc(n)} · free first class</p><form data-f="treq" novalidate><input type="hidden" name="tutor" value="${esc(n)}">
+  <div class="two"><label class="f">Child's class<select class="in" name="cls">${['1','2','3','4','5','6','7','8','9','10','11','12'].map(c=>`<option>Class ${c}</option>`).join('')}</select></label><label class="f">Subject<input class="in" name="sub" maxlength="30" placeholder="e.g. Maths"></label></div>
+  <label class="f">Area<input class="in" name="area" maxlength="40" placeholder="Locality"></label>
+  <label class="f">Mobile number<div class="phone"><span>+91</span><input class="in" name="phone" type="tel" inputmode="numeric" maxlength="10" value="${esc(u.phone||'')}"></div></label>
+  <p class="err" id="trerr"></p><button class="btn block">Send request</button></form>`);
+}
+function buyPlan(t,id){
+  const p=PLANS[t].find(x=>x.id===id);
+  if(id==='free'){const s=subs();s.tenant='free';DB.set('subs',s);go('success',{label:'Free plan',msg:'You are on the Free plan with 2 verified desk calls.'});return}
+  if(id==='speed'){const s=subs();s.owner='speed';DB.set('subs',s);go('success',{label:'Speed-Linked One-Time plan',msg:'Nothing to pay now. You pay only after your room is filled.'});return}
+  if(id==='managed'){
+    openSheet(`${sheetHead('Managed Recurring')}<form data-f="managed" novalidate><p class="muted">We charge 10% of the monthly rent, collected with the rent. Your first month's fee is paid now.</p>
+    <label class="f">Monthly rent of your property (₹)<input class="in" name="rent" inputmode="numeric" value="4000"></label><p class="err" id="merr"></p><button class="btn block">Continue to pay</button></form>`);return}
+  go('checkout',{label:p.name+' plan',amount:p.amount,note:p.later?'₹500 more is paid at booking':'Includes ₹1,000 refundable stay-back deposit',plan:{t,id},msg:'Your plan is active. Our desk will call to start your visits.'});
+}
+
+/* ================= form submits ================= */
+const digits=v=>String(v||'').replace(/\D/g,'');
+const F={
+ hsearch(f){S.f.q=f.elements.q.value.trim();go('search')},
+ ssearch(f){S.f.q=f.elements.q.value.trim();f.elements.q.blur();render('search')},
+ phone(f){const p=digits(f.elements.phone.value);if(!/^[6-9]\d{9}$/.test(p)){$('#lerr').textContent='Enter a valid 10-digit mobile number';return}otpSheet(p);toast('OTP sent. Demo code: 123456')},
+ otp(f){const o=digits(f.elements.otp.value);if(o.length!==6){$('#oerr').textContent='Enter the 6-digit code';return}clearInterval(S.rt);const p=f.elements.phone.value;const old=user();if(old&&old.phone===p){finishLogin(old)}else nameSheet(p)},
+ pname(f){const n=f.elements.name.value.trim();if(n.length<2){$('#nerr').textContent='Please enter your name';return}finishLogin({name:n,phone:f.elements.phone.value,via:'phone'})},
+ google(f){const n=f.elements.name.value.trim(),e=f.elements.email.value.trim();if(n.length<2){$('#gerr').textContent='Please enter your name';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('#gerr').textContent='Enter a valid email address';return}finishLogin({name:n,email:e,via:'google'})},
+ ename(f){const n=f.elements.name.value.trim();if(n.length<2)return toast('Please enter your name');const u=user();u.name=n;DB.set('user',u);closeAll();render('profile');toast('Name updated')},
+ visit(f){const p=digits(f.elements.phone.value);if(f.elements.name.value.trim().length<2){$('#verr').textContent='Please enter your name';return}if(!/^[6-9]\d{9}$/.test(p)){$('#verr').textContent='Enter a valid 10-digit mobile number';return}if(!f.elements.date.value||f.elements.date.value<today()){$('#verr').textContent='Pick today or a later date';return}
+  const l=getL(f.elements.id.value),free=subs().tenant==='free';addReq({kind:free?'call':'visit',plan:free?'free':subs().tenant,title:(free?'Desk call: ':'Visit: ')+l.title,detail:nice(f.elements.date.value)+', '+f.elements.slot.value+' · '+l.loc});delete S.drafts.visit;closeAll();toast(free?'Request sent. Our desk will call you to confirm.':'Visit requested for '+nice(f.elements.date.value)+'. We will confirm on WhatsApp.')},
+ svc(f){const p=digits(f.elements.phone.value);if(!f.elements.area.value.trim()){$('#serr').textContent='Please enter your area';return}if(!/^[6-9]\d{9}$/.test(p)){$('#serr').textContent='Enter a valid 10-digit mobile number';return}
+  const s=SERVICES.find(x=>x.id===f.elements.id.value);addReq({kind:'service',title:s.name,detail:f.elements.opt.value+' · '+nice(f.elements.date.value)+' · '+f.elements.area.value.trim()});delete S.drafts.svc;closeAll();toast('Booked. The partner will call you with the final price.')},
+ treq(f){const p=digits(f.elements.phone.value);if(!f.elements.sub.value.trim()||!f.elements.area.value.trim()){$('#trerr').textContent='Please fill subject and area';return}if(!/^[6-9]\d{9}$/.test(p)){$('#trerr').textContent='Enter a valid 10-digit mobile number';return}
+  addReq({kind:'tutor',title:'Demo class with '+f.elements.tutor.value,detail:f.elements.cls.value+' · '+f.elements.sub.value.trim()+' · '+f.elements.area.value.trim()});delete S.drafts.treq;closeAll();toast('Request sent. We will fix a time with the tutor.')},
+ tjoin(f){if(f.elements.name.value.trim().length<2||!f.elements.col.value.trim()){$('#terr').textContent='Please fill your name and college';return}if(!f.elements.sub.value){$('#terr').textContent='Pick at least one subject';return}if(!f.elements.cls.value){$('#terr').textContent='Pick the classes you teach';return}
+  addReq({kind:'tutorReg',title:'Tutor registration',detail:f.elements.sub.value.replace(/,/g,', ')+' · '+f.elements.mode.value,status:'Under verification'});const r=reqs();r[0].status='Under verification';DB.set('reqs',r);
+  delete S.drafts.tjoin;const u=user();if(u.role!=='tutor'){u.role='tutor';DB.set('user',u)}go('success',{label:'Tutor registration received',msg:'We will verify your college ID and Aadhaar in person, then send you families nearby.'})},
+ managed(f){const r=+digits(f.elements.rent.value);if(r<1000){$('#merr').textContent='Enter a rent of at least ₹1,000';return}closeAll();
+  go('checkout',{label:'Managed Recurring · first month',amount:Math.round(r*0.1),note:'10% of '+rs(r)+' monthly rent',plan:{t:'owner',id:'managed'},msg:'Your property is now managed by us. We start rent tracking next month.'})},
+ brand(f){const b=f.elements.brand.value.trim();if(!b)return toast('Please enter a name');DB.set('brand',b);document.title=b;render('about');toast('App name changed to '+b)},
+ post(f){
+  const e=$('#perr'),rent=+digits(f.elements.rent.value),dep=+digits(f.elements.dep.value);
+  if(f.elements.title.value.trim().length<4)return e.textContent='Add a short title (at least 4 letters)';
+  if(!f.elements.loc.value.trim())return e.textContent='Add the area or locality';
+  if(rent<500||rent>100000)return e.textContent='Enter a monthly rent between ₹500 and ₹1,00,000';
+  e.textContent='';
+  const l={id:uid('m'),mine:true,title:f.elements.title.value.trim(),type:f.elements.type.value||'Room',city:f.elements.city.value,loc:f.elements.loc.value.trim(),rent,dep:dep||rent*2,furn:f.elements.furn.value||'Semi',gender:f.elements.gender.value||'Any',
+   avail:!f.elements.avail.value||f.elements.avail.value<=today()?'now':f.elements.avail.value,size:0,amen:f.elements.amen.value?f.elements.amen.value.split(','):[],owner:user().name,featured:false,verified:false,geo:!!f.elements.geo.value,days:0,
+   photos:S.postPhotos.length?S.postPhotos.map(src=>({src})):[{k:'outside',seed:Date.now()%997}],desc:f.elements.desc.value.trim()||DESC[f.elements.type.value||'Room']};
+  if(!DB.set('mylist',[l,...myList()]))return;
+  S.postPhotos=[];delete S.drafts.post;if(f.elements.city.value!==city())DB.set('city',f.elements.city.value);
+  go('success',{label:l.title,msg:'Your property is saved. Our scout will call you to verify it and click photos.'});
+ }
+};
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=A[t.dataset.a];if(a){if(t.tagName==='A')e.preventDefault();a(t,e)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lbody')){e.preventDefault();A.open(e.target)}if(e.key==='Escape')closeAll();
+ if(e.target.closest('.gtrack')||e.target.closest('.gal')){if(e.key==='ArrowRight'){const tr=e.target.closest('.gal')?.querySelector('.gtrack');tr&&tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})}if(e.key==='ArrowLeft'){const tr=e.target.closest('.gal')?.querySelector('.gtrack');tr&&tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})}}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fn=F[f.dataset.f];if(fn)fn(f)});
+document.addEventListener('input',e=>{const el=e.target;if(el.name==='phone'||el.name==='otp'||el.name==='rent'||el.name==='dep'||el.name==='fee'){const d=digits(el.value);if(d!==el.value)el.value=d}saveDraft(el);const er=el.closest('form')?.querySelector('.err');if(er)er.textContent=''});
+document.addEventListener('change',async e=>{const el=e.target;
+ if(el.dataset.a2==='sort'){S.f.sort=el.value;render('search');return}
+ if(el.dataset.a2==='bank'){S.bank=el.value;return}
+ if(el.dataset.idup){const n=$('#idname');if(n&&el.files[0])n.textContent='ID photo added ✓';return}
+ if(el.dataset.up){const files=[...el.files].slice(0,8-S.postPhotos.length);if(!files.length){if(el.files.length)toast('Maximum 8 photos');return}
+  toast('Adding '+files.length+' photo'+(files.length>1?'s':'')+'…');
+  for(const f of files){try{S.postPhotos.push(await shrink(f))}catch(err){toast('Could not read one photo')}}
+  el.value='';const th=$('#thumbs');if(th)th.innerHTML=thumbs();toast(S.postPhotos.length+' photo'+(S.postPhotos.length>1?'s':'')+' added')}
+ else saveDraft(el)});
+function shrink(file){return new Promise((res,rej)=>{if(!/^image\//.test(file.type))return rej(new Error('not image'));const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.68))};img.onerror=rej;img.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installEvt=e});
+addEventListener('appinstalled',()=>{DB.set('instHide',true);toast('Installed. Find it on your home screen.')});
+
+/* offline support: works when hosted on your own https site (the Claude viewer blocks service workers) */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+/* keep the screen and half-filled forms if the page reloads */
+const hot=window.claude&&window.claude.hot;
+const start=d=>{if(d&&d.drafts)S.drafts=d.drafts;if(d&&d.params)S.params=d.params;if(d&&d.f)S.f={...S.f,...d.f};document.title=brand();render((location.hash.slice(1))||'home')};
+if(hot){hot.snapshot(()=>({drafts:S.drafts,params:S.params,f:S.f}));hot.ready(start)}else start({});
+window.__gs={A,F,S,VIEWS,render,go};
+}
+</script>
+</body>
+</html>
